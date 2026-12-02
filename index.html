@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Astralesh Archive — Honkai: Star Rail Complete Database</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ivory: #FAF8F5;
+      --ivory-card: #FFFFFF;
+      --ivory-soft: #F2EFE9;
+      --sky-blue: #89CFF0;
+      --sky-deep: #4BA3D3;
+      --sky-tint: rgba(137, 207, 240, 0.18);
+      --gold: #D4AF37;
+      --gold-dark: #AA841E;
+      --gold-tint: rgba(212, 175, 55, 0.15);
+      --charcoal: #1C1E22;
+      --charcoal-soft: #2A2E35;
+      --text-muted: #5A606A;
+      --border-gold: rgba(212, 175, 55, 0.45);
+      --shadow-soft: 0 10px 30px rgba(28, 30, 34, 0.08);
+      --shadow-charcoal: 0 18px 40px rgba(28, 30, 34, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--ivory);
+      color: var(--charcoal);
+      line-height: 1.6;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(137, 207, 240, 0.22), transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(212, 175, 55, 0.14), transparent 34%),
+        radial-gradient(circle at 80% 75%, rgba(137, 207, 240, 0.16), transparent 40%);
+    }
+
+    h1, h2, h3, .brand-title {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.03em;
+    }
+
+    /* ================= NAVBAR POJOK ATAS ================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(28, 30, 34, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--gold);
+      padding: 0.75rem 1.5rem;
+      color: var(--ivory);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .nav-container {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .brand-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ivory);
+      cursor: pointer;
+      padding: 0.35rem 0.65rem;
+      border-radius: 12px;
+      transition: all 0.25s ease;
+    }
+
+    .brand-btn:hover {
+      background: rgba(212, 175, 55, 0.14);
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--sky-blue));
+      display: grid;
+      place-items: center;
+      color: var(--charcoal);
+      font-weight: 800;
+      font-size: 1.25rem;
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.55);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      text-align: left;
+    }
+
+    .brand-title {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--sky-blue);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--charcoal-soft);
+      padding: 0.3rem 0.45rem;
+      border-radius: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .nav-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--sky-blue);
+      padding: 0 0.35rem;
+      text-transform: uppercase;
+    }
+
+    .nav-btn {
+      background: transparent;
+      color: var(--ivory);
+      border: 1px solid transparent;
+      padding: 0.38rem 0.7rem;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      background: var(--sky-blue);
+      color: var(--charcoal);
+      border-color: var(--gold);
+    }
+
+    .dropdown-wrap {
+      position: relative;
+    }
+
+    .dropdown-trigger {
+      background: var(--charcoal-soft);
+      color: var(--ivory);
+      border: 1px solid var(--gold);
+      padding: 0.45rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: 0.2s;
+    }
+
+    .dropdown-trigger:hover {
+      background: var(--gold);
+      color: var(--charcoal);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 245px;
+      background: var(--charcoal);
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 0.5rem;
+      display: none;
+      grid-template-columns: 1fr;
+      gap: 0.3rem;
+      box-shadow: var(--shadow-charcoal);
+      z-index: 1200;
+    }
+
+    .dropdown-menu.open {
+      display: grid;
+    }
+
+    .dropdown-item {
+      background: transparent;
+      border: none;
+      color: var(--ivory);
+      text-align: left;
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: 0.18s;
+    }
+
+    .dropdown-item:hover {
+      background: rgba(137, 207, 240, 0.2);
+      color: var(--sky-blue);
+    }
+
+    .btn-download {
+      background: linear-gradient(135deg, var(--gold), #F0D068);
+      color: var(--charcoal);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 0.5rem 1rem;
+      border-radius: 10px;
+      border: 1px solid #FFF2B2;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.38);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-download:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.55);
+    }
+
+    /* ================= HERO CAROUSEL SECTION ================= */
+    .hero-section {
+      max-width: 1320px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .carousel-box {
+      position: relative;
+      background: var(--charcoal);
+      color: var(--ivory);
+      border-radius: 22px;
+      border: 2px solid var(--gold);
+      overflow: hidden;
+      box-shadow: var(--shadow-charcoal);
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+    }
+
+    .carousel-slide {
+      display: none;
+      width: 100%;
+      padding: 3rem 3.5rem;
+      animation: fadeIn 0.45s ease;
+      background:
+        radial-gradient(circle at 85% 25%, rgba(137, 207, 240, 0.25), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(212, 175, 55, 0.2), transparent 45%);
+    }
+
+    .carousel-slide.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-badge {
+      display: inline-block;
+      background: rgba(137, 207, 240, 0.18);
+      border: 1px solid var(--sky-blue);
+      color: var(--sky-blue);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .carousel-slide h1 {
+      font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+      color: var(--ivory);
+      margin-bottom: 0.9rem;
+      line-height: 1.2;
+    }
+
+    .carousel-slide h1 span {
+      color: var(--gold);
+    }
+
+    .carousel-slide p {
+      max-width: 740px;
+      color: #D7DCE3;
+      font-size: 1rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+    }
+
+    .btn-primary-sky {
+      background: var(--sky-blue);
+      color: var(--charcoal);
+      font-weight: 700;
+      padding: 0.7rem 1.35rem;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+
+    .btn-primary-sky:hover {
+      background: #A6DCF5;
+      transform: translateY(-2px);
+    }
+
+    .carousel-controls {
+      position: absolute;
+      bottom: 1.25rem;
+      right: 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .dot-btn {
+      width: 28px;
+      height: 8px;
+      border-radius: 99px;
+      border: 1px solid var(--gold);
+      background: rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .dot-btn.active {
+      background: var(--gold);
+      width: 42px;
+    }
+
+    /* ================= SECTION LAYOUT ================= */
+    .section-wrap {
+      max-width: 1320px;
+      margin: 3.5rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 2px solid var(--border-gold);
+      padding-bottom: 0.85rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.85rem;
+      color: var(--charcoal);
+    }
+
+    .section-header h2 span {
+      color: var(--gold-dark);
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* ================= MEKANISME GAMEPLAY ================= */
+    .mechanics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .mech-card {
+      background: var(--ivory-card);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 1.45rem;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .mech-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--sky-deep);
+    }
+
+    .mech-tag {
+      display: inline-block;
+      background: var(--charcoal);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.7rem;
+      text-transform: uppercase;
+    }
+
+    .mech-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+      color: var(--charcoal);
+    }
+
+    .mech-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= 9 PATHS GRID ================= */
+    .paths-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .path-card {
+      background: var(--charcoal);
+      color: var(--ivory);
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 1.25rem;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .path-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.25);
+      border-color: var(--sky-blue);
+    }
+
+    .path-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.55rem;
+    }
+
+    .path-card h3 {
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+
+    .path-role {
+      background: rgba(137, 207, 240, 0.2);
+      color: var(--sky-blue);
+      font-size: 0.72rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .path-card p {
+      font-size: 0.85rem;
+      color: #D2D7DF;
+    }
+
+    /* ================= FILTER & SEARCH DIRECTORY ================= */
+    .filter-panel {
+      background: var(--ivory-card);
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 1.75rem;
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      padding: 0.8rem 1.1rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--charcoal);
+      background: var(--ivory);
+      font-size: 0.95rem;
+      color: var(--charcoal);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--sky-deep);
+      box-shadow: 0 0 0 3px rgba(137, 207, 240, 0.35);
+    }
+
+    .btn-reset {
+      background: var(--charcoal);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 0.75rem 1.2rem;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-reset:hover {
+      background: var(--gold);
+      color: var(--charcoal);
+    }
+
+    .filter-group-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+
+    .filter-chip {
+      background: var(--ivory-soft);
+      border: 1px solid rgba(28, 30, 34, 0.2);
+      color: var(--charcoal);
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--sky-deep);
+      background: var(--sky-tint);
+    }
+
+    .filter-chip.active {
+      background: var(--charcoal);
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .result-counter {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 1rem;
+    }
+
+    /* ================= CHARACTER CARDS ================= */
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .char-card {
+      background: var(--ivory-card);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 1.2rem;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .char-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--sky-deep);
+      box-shadow: 0 14px 28px rgba(28, 30, 34, 0.14);
+    }
+
+    .char-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .char-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--charcoal), #353B45);
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .rarity-badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .rarity-5 {
+      background: var(--gold-tint);
+      color: var(--gold-dark);
+      border: 1px solid var(--gold);
+    }
+
+    .rarity-4 {
+      background: var(--sky-tint);
+      color: #1F6B96;
+      border: 1px solid var(--sky-blue);
+    }
+
+    .char-name {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 0.35rem;
+    }
+
+    .collab-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: var(--charcoal);
+      color: var(--sky-blue);
+      padding: 0.15rem 0.5rem;
+      border-radius: 5px;
+      margin-bottom: 0.45rem;
+    }
+
+    .char-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .meta-pill {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: var(--ivory-soft);
+      color: var(--charcoal);
+    }
+
+    .char-role-line {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .char-cta {
+      width: 100%;
+      background: var(--charcoal);
+      color: var(--sky-blue);
+      border: 1px solid var(--gold);
+      padding: 0.5rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* ================= MODALS (POP-UP) ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 30, 34, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 2000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--ivory);
+      color: var(--charcoal);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      max-width: 820px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 2rem;
+      position: relative;
+      box-shadow: var(--shadow-charcoal);
+      animation: fadeIn 0.25s ease;
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      background: var(--charcoal);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-header-block {
+      border-bottom: 2px solid var(--border-gold);
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-header-block h2 {
+      font-size: 1.65rem;
+      color: var(--charcoal);
+    }
+
+    .build-section {
+      background: var(--ivory-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .build-section h4 {
+      color: var(--gold-dark);
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.45rem;
+    }
+
+    .build-section p, .build-section li {
+      font-size: 0.92rem;
+      color: var(--charcoal);
+    }
+
+    .build-section ul {
+      padding-left: 1.2rem;
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      background: var(--charcoal);
+      color: var(--ivory);
+      border-top: 2px solid var(--gold);
+      padding: 2.2rem 1.5rem;
+      margin-top: 4rem;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 0.88rem;
+      color: #C7CDD6;
+      max-width: 720px;
+      margin: 0.5rem auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= NAVBAR POJOK ATAS ================= -->
+  <header class="navbar">
+    <div class="nav-container">
+      <!-- Icon Web dengan Pop-up -->
+      <button class="brand-btn" id="openWebInfoBtn" title="Klik untuk info Astralesh Archive">
+        <div class="brand-icon">✦</div>
+        <div class="brand-text">
+          <span class="brand-title">Astralesh Archive</span>
+          <span class="brand-sub">Honkai: Star Rail Codex</span>
+        </div>
+      </button>
+
+      <!-- Kontrol Pojok Atas: Carousel, Path, Elemen, Download -->
+      <div class="nav-controls">
+        <!-- Tombol Section Carousel -->
+        <div class="nav-group">
+          <span class="nav-label">Carousel</span>
+          <button class="nav-btn active" onclick="goToSlide(0)">01</button>
+          <button class="nav-btn" onclick="goToSlide(1)">02</button>
+          <button class="nav-btn" onclick="goToSlide(2)">03</button>
+        </div>
+
+        <!-- Dropdown 9 Path Pojok Atas -->
+        <div class="dropdown-wrap">
+          <button class="dropdown-trigger" onclick="toggleMenu('pathDropdown')">
+            🧭 9 Path ▾
+          </button>
+          <div class="dropdown-menu" id="pathDropdown"></div>
+        </div>
+
+        <!-- Dropdown Elemen Pojok Atas -->
+        <div class="dropdown-wrap">
+          <button class="dropdown-trigger" onclick="toggleMenu('elementDropdown')">
+            ⚡ Elemen ▾
+          </button>
+          <div class="dropdown-menu" id="elementDropdown"></div>
+        </div>
+
+        <!-- Tombol Download Resmi Honkai: Star Rail -->
+        <a href="https://hsr.hoyoverse.com/" target="_blank" rel="noopener noreferrer" class="btn-download">
+          ⬇ Download HSR
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION CAROUSEL ================= -->
+  <section class="hero-section">
+    <div class="carousel-box">
+      <div class="carousel-slide active" id="slide-0">
+        <span class="slide-badge">Astral Express Complete Database</span>
+        <h1>Jelajahi Mekanisme & <span>9 Path</span> Honkai: Star Rail</h1>
+        <p>
+          Panduan interaktif lengkap mencakup seluruh karakter Bintang 5 dan Bintang 4 — termasuk variasi Trailblazer, March 7th, hingga kolaborasi Fate/stay night. Klik karakter mana pun untuk melihat rekomendasi Relic, Light Cone, Teammate, dan Rotasi.
+        </p>
+        <div class="hero-actions">
+          <a href="#directory" class="btn-primary-sky">Cari Karakter & Build</a>
+          <a href="https://hsr.hoyoverse.com/" target="_blank" rel="noopener noreferrer" class="btn-download">
+            ⬇ Unduh Honkai: Star Rail Resmi
+          </a>
+        </div>
+      </div>
+
+      <div class="carousel-slide" id="slide-1">
+        <span class="slide-badge">Sistem Pertarungan Turn-Based</span>
+        <h1>Kuasai <span>Toughness Break</span> & Action Value</h1>
+        <p>
+          Pahami cara kerja Skill Point (SP), urutan giliran berbasis Speed, kelemahan elemen musuh, hingga mekanisme Memosprite dari Path Remembrance dan kejutan kritikal Path Elation.
+        </p>
+        <div class="hero-actions">
+          <a href="#mechanics" class="btn-primary-sky">Pelajari Mekanisme</a>
+        </div>
+      </div>
+
+      <div class="carousel-slide" id="slide-2">
+        <span class="slide-badge">Arsip 95 Entri Karakter</span>
+        <h1>Filter Cepat Berdasarkan <span>Path</span>, <span>Elemen</span> & <span>Rarity</span></h1>
+        <p>
+          Gunakan tombol filter cepat di pojok atas atau kolom pencarian nama karakter satu per satu untuk membedah cara bermain setiap unit secara mendetail.
+        </p>
+        <div class="hero-actions">
+          <a href="#paths" class="btn-primary-sky">Lihat 9 Path</a>
+        </div>
+      </div>
+
+      <div class="carousel-controls">
+        <button class="dot-btn active" onclick="goToSlide(0)" aria-label="Slide 1"></button>
+        <button class="dot-btn" onclick="goToSlide(1)" aria-label="Slide 2"></button>
+        <button class="dot-btn" onclick="goToSlide(2)" aria-label="Slide 3"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION MEKANISME GAMEPLAY ================= -->
+  <section class="section-wrap" id="mechanics">
+    <div class="section-header">
+      <div>
+        <h2>Mekanisme Gameplay <span>Honkai: Star Rail</span></h2>
+        <p>Fondasi sistem pertarungan strategis berbasis giliran di atas Astral Express.</p>
+      </div>
+    </div>
+
+    <div class="mechanics-grid">
+      <div class="mech-card">
+        <span class="mech-tag">01 • Turn Order</span>
+        <h3>Speed & Action Value (AV)</h3>
+        <p>Urutan aksi ditentukan oleh statistik Speed (SPD). Semakin tinggi SPD, semakin kecil Action Value (10.000 / SPD) sehingga karakter dapat bertindak lebih sering dalam satu siklus.</p>
+      </div>
+      <div class="mech-card">
+        <span class="mech-tag">02 • Resource</span>
+        <h3>Manajemen Skill Point (SP)</h3>
+        <p>Tim berbagi maksimal 5 SP. Basic ATK menghasilkan +1 SP, sedangkan Skill mengonsumsi -1 SP. Keseimbangan SP menentukan kelancaran rotasi DPS dan Support.</p>
+      </div>
+      <div class="mech-card">
+        <span class="mech-tag">03 • Weakness</span>
+        <h3>Toughness & Weakness Break</h3>
+        <p>Menyerang musuh sesuai elemen kelemahannya mengikis bar putih (Toughness). Saat habis, musuh mengalami penundaan aksi dan menerima efek Break sesuai elemen.</p>
+      </div>
+      <div class="mech-card">
+        <span class="mech-tag">04 • Ultimate</span>
+        <h3>Energy & Interupsi Ultimate</h3>
+        <p>Energy terisi saat menyerang, terkena serangan, atau mengalahkan musuh. Ultimate dapat diaktifkan kapan saja bahkan memotong giliran musuh.</p>
+      </div>
+      <div class="mech-card">
+        <span class="mech-tag">05 • Summon & Memosprite</span>
+        <h3>Entitas Pendamping di Medan Tempur</h3>
+        <p>Karakter tertentu memanggil entitas di Action Bar (seperti Lightning-Lord & Numby) atau Memosprite (Path Remembrance) yang memiliki HP, SPD, dan skill mandiri.</p>
+      </div>
+      <div class="mech-card">
+        <span class="mech-tag">06 • Elation & Follow-Up</span>
+        <h3>Serangan Lanjutan & Efek Kejutan</h3>
+        <p>Serangan lanjutan (Follow-Up Attack) terpicu di luar giliran utama saat syarat tertentu terpenuhi, menjadi inti mekanisme Path Elation dan sinergi tim agresif.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 9 PATH ================= -->
+  <section class="section-wrap" id="paths">
+    <div class="section-header">
+      <div>
+        <h2>9 Path yang <span>Dapat Dimainkan</span></h2>
+        <p>Klik salah satu Path di bawah untuk langsung menyaring daftar karakter pada Path tersebut.</p>
+      </div>
+    </div>
+
+    <div class="paths-grid" id="pathsGrid"></div>
+  </section>
+
+  <!-- ================= SECTION DIREKTORI KARAKTER ================= -->
+  <section class="section-wrap" id="directory">
+    <div class="section-header">
+      <div>
+        <h2>Direktori Karakter <span>Lengkap</span></h2>
+        <p>Mencakup seluruh karakter Bintang 5 (termasuk 5 Path Trailblazer & Collab Fate/stay night) dan Bintang 4 (termasuk 2 Path March 7th).</p>
+      </div>
+    </div>
+
+    <div class="filter-panel">
+      <div class="search-row">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Cari nama karakter satu per satu (contoh: Acheron, Saber, Phainon, Castorice, Gallagher, March 7th)..."
+        />
+        <button class="btn-reset" onclick="resetFilters()">Reset Filter</button>
+      </div>
+
+      <div class="filter-group-title">Pilih Path (9 Path Playable)</div>
+      <div class="chip-row" id="pathChips"></div>
+
+      <div class="filter-group-title">Pilih Elemen (7 Combat Types)</div>
+      <div class="chip-row" id="elementChips"></div>
+
+      <div class="filter-group-title">Pilih Rarity</div>
+      <div class="chip-row" id="rarityChips">
+        <button class="filter-chip active" data-rarity="ALL" onclick="selectRarityFilter('ALL')">Semua Rarity</button>
+        <button class="filter-chip" data-rarity="5" onclick="selectRarityFilter('5')">★ 5 Bintang</button>
+        <button class="filter-chip" data-rarity="4" onclick="selectRarityFilter('4')">★ 4 Bintang</button>
+      </div>
+    </div>
+
+    <div class="result-counter" id="resultCounter">Menampilkan semua karakter</div>
+    <div class="char-grid" id="charGrid"></div>
+  </section>
+
+  <!-- ================= POP-UP INFO WEB (ICON CLICK) ================= -->
+  <div class="modal-backdrop" id="webInfoModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('webInfoModal')">✕</button>
+      <div class="modal-header-block">
+        <h2>✦ Tentang Astralesh Archive</h2>
+        <p>Ensiklopedia Taktis & Panduan Build Lengkap Honkai: Star Rail</p>
+      </div>
+      <div class="build-section">
+        <h4>Tujuan Website</h4>
+        <p>
+          <strong>Astralesh Archive</strong> dirancang sebagai pusat referensi cepat bagi Trailblazer untuk memahami mekanisme pertarungan, mengeksplorasi seluruh 9 Path yang dapat dimainkan, serta meracik build terbaik mulai dari Relic, Light Cone, rekan satu tim, hingga urutan rotasi giliran untuk seluruh karakter.
+        </p>
+      </div>
+      <div class="build-section">
+        <h4>Navigasi Cepat</h4>
+        <ul>
+          <li>Gunakan tombol <strong>9 Path</strong> dan <strong>Elemen</strong> di pojok kanan atas untuk menyaring karakter secara instan.</li>
+          <li>Gunakan <strong>Tombol Section Carousel</strong> di pojok atas untuk berpindah sorotan informasi utama.</li>
+          <li>Klik kartu karakter mana pun untuk membuka jendela panduan build dan rotasi permainan.</li>
+        </ul>
+      </div>
+      <div style="margin-top: 1.2rem; text-align: right;">
+        <a href="https://hsr.hoyoverse.com/" target="_blank" rel="noopener noreferrer" class="btn-download">
+          ⬇ Download Honkai: Star Rail
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= POP-UP DETAIL KARAKTER ================= -->
+  <div class="modal-backdrop" id="charModal">
+    <div class="modal-box" id="charModalContent"></div>
+  </div>
+
+  <footer>
+    <strong style="color: var(--gold); font-family: 'Cinzel', serif; font-size: 1.2rem;">✦ Astralesh Archive</strong>
+    <p>Database panduan pemain untuk Honkai: Star Rail. Seluruh nama karakter, Path, dan elemen adalah hak cipta HoYoverse.</p>
+    <div style="margin-top: 1rem;">
+      <a href="https://hsr.hoyoverse.com/" target="_blank" rel="noopener noreferrer" class="btn-download">
+        ⬇ Download Game Honkai: Star Rail
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    const PATHS = [
+      { name: "Destruction", role: "DPS Serbaguna / Bruiser", desc: "Menghasilkan damage tinggi ke target tunggal maupun area (Blast) dengan ketahanan bertarung yang kuat." },
+      { name: "The Hunt", role: "Single-Target DPS", desc: "Spesialis kecepatan tinggi dan serangan presisi untuk menumbangkan bos atau target tunggal secara cepat." },
+      { name: "Erudition", role: "AoE Multi-Target DPS", desc: "Menguasai serangan area luas untuk membersihkan gelombang musuh dalam jumlah banyak sekaligus." },
+      { name: "Harmony", role: "Offensive Buffer", desc: "Memperkuat rekan satu tim melalui peningkatan ATK, CRIT, Speed, Break Effect, maupun Advance Forward." },
+      { name: "Nihility", role: "Debuffer & DoT", desc: "Melemahkan pertahanan musuh, memperlambat aksi, atau memberikan Damage over Time (DoT) berkelanjutan." },
+      { name: "Preservation", role: "Shielder & Tank", desc: "Melindungi seluruh anggota tim dengan perisai tebal, pengurangan damage, dan kontrol aggro musuh." },
+      { name: "Abundance", role: "Healer & Cleanser", desc: "Memulihkan HP tim secara berkala maupun darurat serta menghapus efek negatif (debuff) dari musuh." },
+      { name: "Remembrance", role: "Memosprite Summoner", desc: "Memanggil entitas Memosprite ke medan tempur yang bertindak mandiri sebagai penyerang maupun pendukung." },
+      { name: "Elation", role: "Follow-Up & Chaos Trickster", desc: "Memicu rentetan serangan lanjutan (Follow-Up Attack) acak, efek kejutan kritikal, dan manipulasi giliran penuh gaya." }
+    ];
+
+    const ELEMENTS = ["Physical", "Fire", "Ice", "Lightning", "Wind", "Quantum", "Imaginary"];
+
+    // Daftar lengkap Bintang 5 (termasuk 5 Trailblazer & Collab Fate/stay night) + Bintang 4 (termasuk 2 March 7th)
+    const CHARACTER_LIST = [
+      // === BINTANG 5 ===
+      { name: "Acheron", rarity: 5, path: "Nihility", element: "Lightning", role: "Debuff-Charged Ultimate DPS",
+        relic: "4pc Pioneer Diver of Dead Waters", planar: "2pc Izumo Gensei and Takama Divine Realm", lightcone: "Along the Passing Shore / Good Night and Sleep Well",
+        teammates: ["Jiaoqiu", "Pela", "Silver Wolf", "Aventurine"],
+        rotation: "Rekan Nihility memasang debuff setiap aksi untuk mengisi Slashed Dream → Acheron Skill → Lepaskan Ultimate saat mencapai 9 stack.",
+        playstyle: "Tidak memakai Energy standar; Ultimate diisi dari frekuensi debuff yang diberikan tim ke musuh." },
+      { name: "Aeon ★ Aha", rarity: 5, path: "Elation", element: "Quantum", role: "Cosmic Trickster & Chaos Follow-Up DPS",
+        relic: "4pc Grand Duke of Joyous Pandemonium", planar: "2pc Duran, Dynasty of Running Wolves / Izumo Gensei", lightcone: "Laughter of the Cosmos / Curtain Call of Ecstasy",
+        teammates: ["Sparxie", "Robin", "Tribbie", "Aventurine • Waveflair"],
+        rotation: "Skill melempar Dadu Elation yang mengacak buff CRIT & Action Advance → Picu Follow-Up beruntun setiap rekan bertindak → Ultimate memicu Carnival Mode.",
+        playstyle: "Mengubah setiap serangan lanjutan tim menjadi ledakan damage Quantum bertingkat dengan efek acak yang selalu menguntungkan." },
+      { name: "Aglaea", rarity: 5, path: "Remembrance", element: "Lightning", role: "Memosprite Speed Hypercarry",
+        relic: "4pc Hero of Triumphant Song", planar: "2pc The Wondrous BananAmusement Park", lightcone: "Time Woven Into Gold / Sweat Now, Cry Less",
+        teammates: ["Sunday", "Robin", "Huohuo", "Trailblazer (Remembrance)"],
+        rotation: "Panggil Memosprite Garmentmaker → Masuk mode Supreme Stance lewat Ultimate → Serang berantai bersama Garmentmaker dengan SPD tinggi.",
+        playstyle: "Membutuhkan suplai Energy tinggi (Sunday/Huohuo) agar mode Supreme Stance tetap aktif tanpa jeda." },
+      { name: "Anaxa", rarity: 5, path: "Erudition", element: "Wind", role: "Multi-Weakness Implant & AoE DPS",
+        relic: "4pc Scholar Lost in Erudition", planar: "2pc Izumo Gensei and Takama Divine Realm", lightcone: "Life Should Be Cast to Flames / Today Is Another Peaceful Day",
+        teammates: ["The Herta", "Tribbie", "Sunday", "Huohuo"],
+        rotation: "Skill menanamkan kelemahan elemen baru pada musuh → Picu serangan tambahan saat musuh memiliki ≥5 Weakness → Ultimate mengunci aksi dan memberi AoE Wind.",
+        playstyle: "Sangat fleksibel baik sebagai Sub-DPS pendamping The Herta maupun Hypercarry Erudition mandiri." },
+      { name: "Archer", rarity: 5, path: "The Hunt", element: "Quantum", collab: "Kolaborasi Fate/stay night", role: "Projected Blade Barrage DPS",
+        relic: "4pc Genius of Brilliant Stars / 4pc Pioneer Diver", planar: "2pc Rutilant Arena", lightcone: "Unlimited Blade Works / Cruising in the Stellar Sea",
+        teammates: ["Sparkle", "Robin", "Silver Wolf", "Fu Xuan"],
+        rotation: "Kumpulkan Trace Stack lewat Skill/Basic → Aktifkan Reality Marble (Ultimate) untuk melancarkan hujan pedang proyeksi berturut-turut ke target utama.",
+        playstyle: "Menggabungkan serangan presisi single-target dengan rentetan serangan ekstra setelah Ultimate." },
+      { name: "Argenti", rarity: 5, path: "Erudition", element: "Physical", role: "Dual-Stage Energy AoE DPS",
+        relic: "4pc Champion of Streetwise Boxing / 4pc Scholar Lost in Erudition", planar: "2pc Sigonia / Inert Salsotto", lightcone: "An Instant Before A Gaze / Today Is Another Peaceful Day",
+        teammates: ["Sunday", "Tingyun", "Robin", "Huohuo"],
+        rotation: "Spam Skill di gelombang musuh banyak untuk mengisi 180 Energy penuh → Lepaskan Ultimate tahap kedua untuk damage Physical AoE + pantulan tunggal.",
+        playstyle: "Raja mode Pure Fiction yang mampu mengisi penuh 180 Energy dengan cepat saat musuh berjumlah banyak." },
+      { name: "Ashveil", rarity: 5, path: "The Hunt", element: "Lightning", role: "Shadow-Step Crit Executioner",
+        relic: "4pc The Wind-Soaring Valorous / 4pc Pioneer Diver", planar: "2pc Duran, Dynasty of Running Wolves", lightcone: "Veil of Ashen Thunder / Cruising in the Stellar Sea",
+        teammates: ["Robin", "Sunday", "Moze", "Aventurine"],
+        rotation: "Tandai target dengan Skill → Dapatkan ekstra turn saat CRIT → Eksekusi target ber-HP rendah dengan Ultimate untuk reset cooldown pasif.",
+        playstyle: "DPS kilat yang menghukum musuh tunggal melalui kombinasi kecepatan tinggi dan pengali CRIT DMG besar." },
+      { name: "Aventurine", rarity: 5, path: "Preservation", element: "Imaginary", role: "Stackable Shield & Follow-Up Sustain",
+        relic: "4pc Knight of Purity Palace / 4pc Pioneer Diver", planar: "2pc Broken Keel / Duran", lightcone: "Inherently Unjust Destiny / Trend of the Universal Market",
+        teammates: ["Feixiao", "Topaz & Numby", "Robin", "Acheron"],
+        rotation: "Pasang Shield awal pertempuran → Basic ATK untuk SP positif → Follow-Up otomatis memperbarui perisai seluruh tim setiap mencapai 7 stack Blind Bet.",
+        playstyle: "Sustain paling nyaman di tim Follow-Up Attack karena perisainya terus terisi ulang secara otomatis." },
+      { name: "Aventurine • Waveflair", rarity: 5, path: "Elation", element: "Quantum", role: "High-Roller Quantum Follow-Up Carry",
+        relic: "4pc Grand Duke of Joyous Pandemonium", planar: "2pc Duran, Dynasty of Running Wolves", lightcone: "All-In Under Crimson Skies / Curtain Call of Ecstasy",
+        teammates: ["Sparxie", "Robin", "Tribbie", "Aventurine"],
+        rotation: "Skill melempar koin keberuntungan untuk meningkatkan frekuensi Follow-Up tim → Setiap serangan lanjutan rekan memicu chip Quantum berantai → Ultimate menggandakan multiplier jackpot.",
+        playstyle: "Mengubah peruntungan kritikal tim menjadi rentetan Follow-Up Quantum berkecepatan tinggi." },
+      { name: "Bailu", rarity: 5, path: "Abundance", element: "Lightning", role: "Bounce Healer & Revive Support",
+        relic: "4pc Passerby of Wandering Cloud", planar: "2pc Fleet of the Ageless", lightcone: "Time Waits for No One / Post-Op Conversation",
+        teammates: ["Blade", "Jing Yuan", "Tingyun", "Bronya"],
+        rotation: "Basic ATK untuk SP positif → Gunakan Ultimate sebelum serangan besar musuh agar efek Invigoration memulihkan HP rekan secara otomatis saat terkena hit.",
+        playstyle: "Memiliki kemampuan menghidupkan kembali 1 rekan yang tumbang dalam pertempuran melalui Talent pasifnya." },
+      { name: "Black Swan", rarity: 5, path: "Nihility", element: "Wind", role: "Arcana DoT Specialist",
+        relic: "4pc Prisoner in Deep Confinement", planar: "2pc Pan-Cosmic Commercial Enterprise", lightcone: "Reforged Remembrance / Eyes of the Prey",
+        teammates: ["Kafka", "Hysilens", "Robin", "Huohuo"],
+        rotation: "Skill untuk menurunkan DEF musuh → Basic ATK untuk menambah stack Arcana → Ultimate agar stack Arcana tidak ter-reset saat giliran musuh.",
+        playstyle: "Menumpuk puluhan stack Arcana pada musuh yang meledak menjadi damage Wind DoT masif." },
+      { name: "Blade", rarity: 5, path: "Destruction", element: "Wind", role: "HP-Scaling Bruiser",
+        relic: "4pc Longevous Disciple", planar: "2pc Bone Collection's Serene Demesne / Rutilant Arena", lightcone: "The Unreachable Side / A Secret Vow",
+        teammates: ["Sunday", "Tribbie", "Hyacine", "Bronya"],
+        rotation: "Aktifkan Hellscape (Skill) → Gunakan Enhanced Basic ATK selama 3 giliran tanpa menghabiskan SP → Lepaskan Follow-Up saat mencapai 5 stack HP loss.",
+        playstyle: "Damage berskala dari Max HP dan sangat hemat Skill Point (hanya 1 SP per 4 giliran)." },
+      { name: "Boothill", rarity: 5, path: "The Hunt", element: "Physical", role: "Single-Target Physical Break DPS",
+        relic: "4pc Iron Cavalry Against the Scourge", planar: "2pc Talia: Kingdom of Banditry", lightcone: "Sailing Towards A Second Life / Shadowed by Night",
+        teammates: ["Fugue", "Ruan Mei", "Sunday", "Lingsha"],
+        rotation: "Ultimate menanamkan Physical Weakness → Kunci musuh dengan Standoff (Skill) → Pecahkan Toughness musuh untuk mengumpulkan 3 stack Pocket Trickshot.",
+        playstyle: "Mampu melenyapkan bar HP bos dalam satu tembakan Enhanced Basic ATK saat musuh dalam kondisi Weakness Broken." },
+      { name: "Bronya", rarity: 5, path: "Harmony", element: "Wind", role: "100% Action Advance & CRIT DMG Buffer",
+        relic: "4pc Sacerdos' Relived Ordeal", planar: "2pc Broken Keel", lightcone: "But the Battle Isn't Over / Past and Future",
+        teammates: ["Phainon", "Jingliu", "Blade", "Feixiao"],
+        rotation: "Atur SPD Bronya tepat 1 poin di bawah Main DPS → DPS bertindak → Bronya Skill (maju 100% + cleanse) → DPS bertindak lagi.",
+        playstyle: "Menggandakan giliran Main DPS secara instan sambil menghapus 1 debuff pada target." },
+      { name: "Castorice", rarity: 5, path: "Remembrance", element: "Quantum", role: "Netherwing Dragon Summoner",
+        relic: "4pc Poet of Mourning Collapse", planar: "2pc Bone Collection's Serene Demesne", lightcone: "Make Farewells More Beautiful / Sweat Now, Cry Less",
+        teammates: ["Trailblazer (Remembrance)", "Tribbie", "Hyacine", "Cyrene"],
+        rotation: "Konversi fluktuasi HP tim menjadi Newbud untuk memanggil naga Netherwing → Semburkan napas naga beruntun lalu ledakkan untuk damage Quantum AoE.",
+        playstyle: "Membutuhkan Healer dengan output penyembuhan besar seperti Hyacine agar bar Newbud terisi sangat cepat." },
+      { name: "Cerydra", rarity: 5, path: "Harmony", element: "Wind", role: "Single-Target Skill & Action Amplifier",
+        relic: "4pc Sacerdos' Relived Ordeal", planar: "2pc Lushaka, the Sunken Seas", lightcone: "Epoch Etched in Golden Blood / Dance! Dance! Dance!",
+        teammates: ["Phainon", "Anaxa", "Saber", "Sunday"],
+        rotation: "Berikan gelar Military Merit (Skill) kepada Main DPS → Tingkatkan level buff melalui aksi tim → Picu duplikasi serangan Skill utama DPS.",
+        playstyle: "Support spesialis Hypercarry Skill yang sangat bersinergi dengan Phainon maupun Anaxa." },
+      { name: "Cipher", rarity: 5, path: "Nihility", element: "Quantum", role: "Damage Recording & True DMG Sub-DPS",
+        relic: "4pc Pioneer Diver of Dead Waters", planar: "2pc Lushaka / Izumo Gensei", lightcone: "Lies Dance on the Breeze / Resolution Shines As Pearls of Sweat",
+        teammates: ["Acheron", "Feixiao", "Castorice", "Archer"],
+        rotation: "Tandai musuh utama sebagai Patron agar seluruh damage rekan tercatat → Lakukan Follow-Up cepat → Lepaskan Ultimate untuk meledakkan akumulasi True DMG.",
+        playstyle: "Mencatat sebagian damage tim dan meledakkannya kembali sebagai True DMG yang mengabaikan DEF musuh." },
+      { name: "Clara", rarity: 5, path: "Destruction", element: "Physical", role: "Counter-Attack Tank DPS",
+        relic: "4pc Poet of Mourning Collapse / 4pc Champion", planar: "2pc Duran / Inert Salsotto", lightcone: "Something Irreplaceable / On the Fall of an Aeon",
+        teammates: ["Robin", "Tingyun", "Lynx", "Tribbie"],
+        rotation: "Gunakan Ultimate untuk meningkatkan Aggro dan mengurangi damage masuk → Biarkan musuh menyerang agar Svarog melancarkan serangan balasan bertubi-tubi.",
+        playstyle: "Bangun Clara dengan SPD lambat agar durasi buff Ultimate bertahan lebih lama." },
+      { name: "Cyrene", rarity: 5, path: "Remembrance", element: "Ice", role: "Chrysos Heir Memosprite Support",
+        relic: "4pc Hero of Triumphant Song / 4pc Sacerdos", planar: "2pc Lushaka / Bone Collection's Serene Demesne", lightcone: "This Love, Forever / Victory In a Blink",
+        teammates: ["Castorice", "Phainon", "Aglaea", "Mydei"],
+        rotation: "Panggil Memosprite untuk membuka zona dukungan → Isi Recollection lewat aksi rekan → Aktifkan Ultimate untuk mengisi penuh Ultimate tim & memberi buff khusus.",
+        playstyle: "Support Remembrance papan atas yang memberikan penguatan unik bagi tim Chrysos Heir." },
+      { name: "Dan Heng • Imbibitor Lunae", rarity: 5, path: "Destruction", element: "Imaginary", role: "SP-Heavy 3-Stage Basic Carry",
+        relic: "4pc Musketeer of Wild Wheat / 4pc Wastelander", planar: "2pc Rutilant Arena", lightcone: "Brighter Than the Sun / On the Fall of an Aeon",
+        teammates: ["Sparkle", "Sunday", "Tingyun", "Huohuo"],
+        rotation: "Kumpulkan SP lewat tim → Tekan Skill 3x (Fulgurant Leap) untuk serangan 7-hit → Gunakan Ultimate untuk memperoleh Squama Sacrosancta pengganti SP.",
+        playstyle: "Membutuhkan tim penghasil SP melimpah seperti Sparkle agar dapat melancarkan serangan penuh setiap giliran." },
+      { name: "Dan Heng • Permansor Terrae", rarity: 5, path: "Preservation", element: "Physical", role: "Earth-Ward Shield & Summon Sustain",
+        relic: "4pc Knight of Purity Palace", planar: "2pc Lushaka / Broken Keel", lightcone: "Though Worlds Apart / Moment of Victory",
+        teammates: ["Phainon", "Sunday", "Aglaea", "Robin"],
+        rotation: "Berikan Bondmate & Shield tebal ke tim → Summon naga tanah bertindak di Action Bar untuk memperbarui perisai dan menghapus debuff rekan secara berkala.",
+        playstyle: "Sustain Preservation yang berskala dari ATK/Shield dan memberikan sinergi Summon pada rekan." },
+      { name: "Dr. Ratio", rarity: 5, path: "The Hunt", element: "Imaginary", role: "Debuff Follow-Up Precision DPS",
+        relic: "4pc Pioneer Diver of Dead Waters", planar: "2pc Duran / Izumo Gensei", lightcone: "Baptism of Pure Thought / Cruising in the Stellar Sea",
+        teammates: ["Topaz & Numby", "Robin", "Silver Wolf", "Aventurine"],
+        rotation: "Pastikan target memiliki minimal 3 debuff → Gunakan Skill untuk memicu 100% Follow-Up lemparan kapur → Ultimate menandai musuh untuk ekstra Follow-Up.",
+        playstyle: "Semakin banyak jumlah debuff pada musuh, semakin tinggi CRIT Rate, CRIT DMG, dan peluang Follow-Up Dr. Ratio." },
+      { name: "Evanescia", rarity: 5, path: "Elation", element: "Physical", role: "Phantom Blade Follow-Up Carry",
+        relic: "4pc Grand Duke of Joyous Pandemonium", planar: "2pc Duran, Dynasty of Running Wolves", lightcone: "Fleeting Reverie of Aha / Cruising in the Stellar Sea",
+        teammates: ["Yao Guang", "Robin", "Aventurine", "Tribbie"],
+        rotation: "Skill menyebarkan Phantom Mark → Setiap Follow-Up tim memicu tebasan bayangan Physical → Ultimate memicu badai serangan lanjutan tanpa konsumsi SP.",
+        playstyle: "Mengandalkan frekuensi Follow-Up tim yang rapat untuk melipatgandakan serangan balasan Physical." },
+      { name: "Evernight", rarity: 5, path: "Remembrance", element: "Ice", role: "Nocturnal Memosprite Sub-DPS / Carry",
+        relic: "4pc Hero of Triumphant Song / 4pc Poet of Mourning Collapse", planar: "2pc Bone Collection's Serene Demesne", lightcone: "To Evernight's Stars / Sweat Now, Cry Less",
+        teammates: ["Castorice", "Cyrene", "Tribbie", "Hyacine"],
+        rotation: "Panggil Memosprite Evey → Serap fluktuasi HP untuk meningkatkan Memoria → Ledakkan Evey untuk damage Ice AoE dan vuln debuff pada musuh.",
+        playstyle: "Sangat kuat dipasangkan dalam tim Remembrance bersama Castorice dan Hyacine." },
+      { name: "Feixiao", rarity: 5, path: "The Hunt", element: "Wind", role: "Follow-Up Ultimate Finisher",
+        relic: "4pc The Wind-Soaring Valorous", planar: "2pc Duran, Dynasty of Running Wolves", lightcone: "I Venture Forth to Hunt / Cruising in the Stellar Sea",
+        teammates: ["Robin", "Topaz & Numby", "March 7th (The Hunt)", "Aventurine"],
+        rotation: "Skill memicu Follow-Up instan → Setiap 2 serangan rekan tim mengisi 1 stack Flying Aureus → Lepaskan Ultimate saat mencapai 6–12 stack.",
+        playstyle: "Mengandalkan frekuensi serangan tim yang sangat cepat untuk mengisi Ultimate berbasis hit." },
+      { name: "Firefly", rarity: 5, path: "Destruction", element: "Fire", role: "Super Break Hypercarry",
+        relic: "4pc Iron Cavalry Against the Scourge", planar: "2pc Forge of the Kalpagni Lantern", lightcone: "Whereabouts Should Dreams Rest / On the Fall of an Aeon",
+        teammates: ["Fugue", "The Dahlia", "Ruan Mei", "Lingsha"],
+        rotation: "Skill untuk mengisi Energy & Advance Action → Aktifkan Ultimate Complete Combustion → Spam Enhanced Skill untuk menanamkan Fire Weakness & memicu Super Break.",
+        playstyle: "Fokus penuh pada Break Effect dan Speed (150+ SPD di luar pertempuran) untuk bertindak berkali-kali dalam mode Ultimate." },
+      { name: "Fu Xuan", rarity: 5, path: "Preservation", element: "Quantum", role: "Damage Mitigation & CRIT Rate Tank",
+        relic: "2pc Longevous Disciple + 2pc Guard of Wuthering Snow", planar: "2pc Broken Keel", lightcone: "She Already Shut Her Eyes / Texture of Memories",
+        teammates: ["Seele", "Archer", "Sparkle", "Jing Yuan"],
+        rotation: "Aktifkan Matrix of Prescience (Skill) setiap 3 giliran → Basic ATK untuk mengisi SP & Energy → Gunakan Ultimate untuk memulihkan stack HP reversal.",
+        playstyle: "Menyerap 65% damage yang diterima rekan tim sekaligus memberikan +12% CRIT Rate pasif." },
+      { name: "Fugue", rarity: 5, path: "Nihility", element: "Fire", role: "Exo-Toughness & Super Break Enabler",
+        relic: "4pc Iron Cavalry Against the Scourge", planar: "2pc Forge of the Kalpagni Lantern", lightcone: "Long Road Leads Home / Resolution Shines As Pearls of Sweat",
+        teammates: ["Firefly", "Rappa", "Boothill", "Lingsha"],
+        rotation: "Berikan Foxian Prayer (Skill) pada DPS Break agar serangannya mengabaikan tipe Weakness → Basic ATK untuk menurunkan DEF musuh.",
+        playstyle: "Menambahkan bar Exo-Toughness pada musuh sehingga tim dapat memicu Super Break dua kali lipat." },
+      { name: "Gepard", rarity: 5, path: "Preservation", element: "Ice", role: "Teamwide Ultimate Shielder",
+        relic: "4pc Knight of Purity Palace", planar: "2pc Belobog of the Architects", lightcone: "Moment of Victory / Landau's Choice",
+        teammates: ["Acheron", "Yanqing", "Pela", "Tingyun"],
+        rotation: "Basic ATK untuk mengisi Energy & SP → Aktifkan Ultimate segera setelah tersedia untuk membungkus seluruh tim dengan perisai tebal.",
+        playstyle: "Bangun DEF dan Energy Regeneration Rate (ERR) setinggi mungkin agar uptime perisai Ultimate selalu terjaga." },
+      { name: "Gilgamesh", rarity: 5, path: "Destruction", element: "Lightning", collab: "Kolaborasi Fate/stay night", role: "Gate of Babylon AoE/Blast Carry",
+        relic: "4pc Scholar Lost in Erudition / 4pc Band of Sizzling Thunder", planar: "2pc Rutilant Arena", lightcone: "Enuma Elish / On the Fall of an Aeon",
+        teammates: ["Sunday", "Robin", "Tingyun", "Huohuo"],
+        rotation: "Buka gerbang senjata lewat Skill untuk menyerang 3 target → Kumpulkan stack Treasure → Lepaskan Ultimate Enuma Elish untuk ledakan Lightning masif.",
+        playstyle: "DPS Destruction berdaya hancur tinggi dengan bonus CRIT DMG ekstra terhadap musuh elit dan bos." },
+      { name: "Himeko", rarity: 5, path: "Erudition", element: "Fire", role: "AoE Follow-Up Break DPS",
+        relic: "4pc The Ashblazing Grand Duke", planar: "2pc Sigonia / Duran", lightcone: "Night on the Milky Way / Today Is Another Peaceful Day",
+        teammates: ["Herta", "Fugue", "Ruan Mei", "Lingsha"],
+        rotation: "Spam Skill ke 3 musuh → Picu Victory Rush (Follow-Up) setiap 3 kali tim melakukan Weakness Break → Ultimate untuk regenerasi Energy.",
+        playstyle: "Sangat dominan di Pure Fiction dan melawan musuh dengan kelemahan Fire berjumlah banyak." },
+      { name: "Himeko • Nova", rarity: 5, path: "Erudition", element: "Fire", role: "Orbital Cascade AoE Hypercarry",
+        relic: "4pc Scholar Lost in Erudition / 4pc The Ashblazing Grand Duke", planar: "2pc Izumo Gensei / Sigonia", lightcone: "Starlight Waltz of Triumph / Night on the Milky Way",
+        teammates: ["Tribbie", "Robin", "Fugue", "Lingsha"],
+        rotation: "Skill menandai seluruh musuh di arena → Ultimate memanggil serangan orbital beruntun yang menembus Toughness semua elemen → Follow-Up membersihkan sisa gelombang.",
+        playstyle: "Versi SP Bintang 5 baru Himeko dengan daya sapu AoE luar biasa di seluruh mode endgame." },
+      { name: "Huohuo", rarity: 5, path: "Abundance", element: "Wind", role: "Healer, Cleanse & Energy Battery",
+        relic: "4pc Passerby of Wandering Cloud / 4pc Messenger", planar: "2pc Fleet of the Ageless / Broken Keel", lightcone: "Night of Fright / Shared Feeling",
+        teammates: ["Aglaea", "Robin", "Kafka", "Argenti"],
+        rotation: "Skill untuk mengaktifkan Divine Provision (heal + cleanse otomatis tiap giliran rekan) → Ultimate untuk mengisi Energy & ATK seluruh tim.",
+        playstyle: "Support healer ofensif terbaik untuk tim yang sangat bergantung pada pengisian Energy Ultimate." },
+      { name: "Hyacine", rarity: 5, path: "Remembrance", element: "Wind", role: "High-Speed HP Buffer & Memosprite Healer",
+        relic: "4pc Warrior Goddess of Sun and Thunder", planar: "2pc Giant Tree of Rapt Brooding", lightcone: "Long May Rainbows Adorn the Sky / Victory In a Blink",
+        teammates: ["Castorice", "Mydei", "Blade", "Evernight"],
+        rotation: "Panggil Memosprite Little Ica → Skill untuk memulihkan HP seluruh tim → Ultimate meningkatkan batas Max HP seluruh tim dan memicu pemulihan otomatis saat rekan terkena hit.",
+        playstyle: "Unit Remembrance penyembuh super cepat (200+ SPD) yang menjadi tulang punggung tim berbasis konsumsi HP." },
+      { name: "Hysilens", rarity: 5, path: "Nihility", element: "Physical", role: "Bleed DoT & Def-Shred Enabler",
+        relic: "4pc Prisoner in Deep Confinement", planar: "2pc Firmament Frontline: Glamoth", lightcone: "Why Does the Ocean Sing / Eyes of the Prey",
+        teammates: ["Kafka", "Black Swan", "Robin", "Huohuo"],
+        rotation: "Skill menyebarkan Bleed DoT tinggi ke 3 target → Ultimate membuka zona yang mengurangi DEF musuh dan memicu damage DoT tambahan setiap musuh bertindak.",
+        playstyle: "Melengkapi trio DoT bersama Kafka dan Black Swan dengan damage Bleed yang berskala dari Max HP musuh." },
+      { name: "Jade", rarity: 5, path: "Erudition", element: "Quantum", role: "Debt Collector Follow-Up Sub-DPS",
+        relic: "4pc The Ashblazing Grand Duke / 4pc Poet", planar: "2pc Sigonia / Izumo Gensei", lightcone: "Yet Hope Is Priceless / Today Is Another Peaceful Day",
+        teammates: ["The Herta", "Herta", "Robin", "Lingsha"],
+        rotation: "Jadikan karakter AoE tercepat sebagai Debt Collector (Skill) → Setiap musuh yang terkena serangan Debt Collector memberi 1 stack → Lepaskan Follow-Up AoE di 8 stack.",
+        playstyle: "Sangat hemat SP dan menyumbang puluhan serangan area tambahan dalam mode Pure Fiction." },
+      { name: "Jiaoqiu", rarity: 5, path: "Nihility", element: "Fire", role: "Vulnerability Debuffer & Acheron Battery",
+        relic: "4pc Prisoner in Deep Confinement / 2pc Messenger + 2pc Pioneer", planar: "2pc Lushaka / Pan-Cosmic", lightcone: "Those Many Springs / Eyes of the Prey",
+        teammates: ["Acheron", "Kafka", "Dr. Ratio", "Aventurine"],
+        rotation: "Skill menyebarkan stack Ashen Roast → Ultimate membuka Zone yang otomatis memberikan debuff setiap kali musuh mendapat giliran.",
+        playstyle: "Partner terbaik Acheron karena setiap aksi musuh di dalam Zone otomatis mengisi stack Ultimate Acheron." },
+      { name: "Jing Yuan", rarity: 5, path: "Erudition", element: "Lightning", role: "Lightning-Lord Summon Carry",
+        relic: "4pc The Ashblazing Grand Duke", planar: "2pc The Wondrous BananAmusement Park", lightcone: "Before Dawn / Today Is Another Peaceful Day",
+        teammates: ["Sunday", "Robin", "Tingyun", "Huohuo"],
+        rotation: "Skill (+2 hit Lightning-Lord) → Ultimate (+3 hit Lightning-Lord) → Sunday memajukan aksi Jing Yuan & Lightning-Lord agar menyambar pada 8–10 stack.",
+        playstyle: "Bersama Sunday, masalah keterlambatan giliran Lightning-Lord teratasi sepenuhnya." },
+      { name: "Jingliu", rarity: 5, path: "Destruction", element: "Ice", role: "Spectral Transmigration DPS",
+        relic: "4pc Scholar Lost in Erudition", planar: "2pc Rutilant Arena", lightcone: "I Shall Be My Own Sword / On the Fall of an Aeon",
+        teammates: ["Sunday", "Robin", "Ruan Mei", "Hyacine"],
+        rotation: "2x Skill untuk mengumpulkan 2 stack Syzygy → Masuk mode Transmigration (Action Advance 100%) → Spam Enhanced Skill & Ultimate di dalam mode aktif.",
+        playstyle: "Mendapatkan bonus CRIT Rate masif saat mode Transmigration aktif dengan mengonsumsi sedikit HP tim." },
+      { name: "Kafka", rarity: 5, path: "Nihility", element: "Lightning", role: "DoT Detonator",
+        relic: "4pc Prisoner in Deep Confinement", planar: "2pc Firmament Frontline: Glamoth", lightcone: "Patience Is All You Need / Good Night and Sleep Well",
+        teammates: ["Black Swan", "Hysilens", "Robin", "Huohuo"],
+        rotation: "Skill setiap giliran untuk meledakkan seluruh DoT aktif → Picu Follow-Up saat rekan melakukan Basic ATK → Ultimate untuk Shock AoE + ledakan DoT.",
+        playstyle: "Motor penggerak utama seluruh komposisi tim Damage over Time (DoT)." },
+      { name: "Lingsha", rarity: 5, path: "Abundance", element: "Fire", role: "Break Healer & Fuyuan Follow-Up",
+        relic: "4pc Iron Cavalry Against the Scourge / 2pc Messenger + 2pc Thief", planar: "2pc Forge of the Kalpagni Lantern", lightcone: "Scent Alone Stays True / What Is Real?",
+        teammates: ["Firefly", "Fugue", "The Herta", "Ruan Mei"],
+        rotation: "Skill memanggil Fuyuan & memulihkan HP tim → Ultimate memajukan aksi Fuyuan 100% dan memberi debuff Break DMG Taken pada musuh.",
+        playstyle: "Healer yang menyumbang damage AoE Fire dan pemecahan Toughness luar biasa besar." },
+      { name: "Luocha", rarity: 5, path: "Abundance", element: "Imaginary", role: "SP-Positive Auto-Heal & Buff Removal",
+        relic: "4pc Passerby of Wandering Cloud / 2pc Messenger + 2pc Musketeer", planar: "2pc Broken Keel", lightcone: "Echoes of the Coffin / Multiplication (S5)",
+        teammates: ["Mydei", "Blade", "Dan Heng • IL", "Clara"],
+        rotation: "Hanya gunakan Basic ATK untuk menghasilkan SP → Auto-heal aktif saat HP rekan <50% → Buka Abyss Flower Field untuk menyembuhkan tim setiap rekan menyerang.",
+        playstyle: "Healer paling hemat SP dan dapat menghapus buff musuh melalui Ultimate." },
+      { name: "Mortenax Blade", rarity: 5, path: "Nihility", element: "Fire", role: "Scorched Soul Debuff & Burn DoT Carry",
+        relic: "4pc Pioneer Diver of Dead Waters / 4pc Prisoner", planar: "2pc Izumo Gensei / Glamoth", lightcone: "Ashen Requiem of the Styx / Patience Is All You Need",
+        teammates: ["Kafka", "Jiaoqiu", "Acheron", "Lingsha"],
+        rotation: "Skill mengorbankan sebagian HP untuk menanamkan Scorched Soul (DEF Shred + Burn) → Ultimate meledakkan seluruh debuff Fire di medan tempur.",
+        playstyle: "DPS Nihility agresif yang menggabungkan debuff berat dan ledakan Burn kritikal." },
+      { name: "Mydei", rarity: 5, path: "Destruction", element: "Imaginary", role: "HP-Drain Vendetta Berserker",
+        relic: "4pc Scholar Lost in Erudition", planar: "2pc Bone Collection's Serene Demesne", lightcone: "Flame of Blood, Blaze My Path / A Secret Vow",
+        teammates: ["Sunday", "Tribbie", "Hyacine", "Luocha"],
+        rotation: "Skill mengorbankan HP untuk mengisi Charge → Masuk mode Vendetta secara otomatis untuk melancarkan Kingslayer Be King & Godslayer Be God.",
+        playstyle: "Bangun Max HP hingga 8.000+ untuk memaksimalkan konversi CRIT Rate dan ketahanan hidup di mode Vendetta." },
+      { name: "Pearl", rarity: 5, path: "Elation", element: "Ice", role: "Glacial Prank Follow-Up & Freeze Sub-DPS",
+        relic: "4pc Grand Duke of Joyous Pandemonium", planar: "2pc Duran, Dynasty of Running Wolves", lightcone: "Jewel of Ten Stonehearts / Curtain Call of Ecstasy",
+        teammates: ["Aeon ★ Aha", "Robin", "Aventurine", "The Herta"],
+        rotation: "Skill menempatkan Crystal Mirror pada musuh → Setiap Follow-Up tim memicu pecahan es tambahan dan meningkatkan CRIT DMG rekan → Ultimate membekukan dan memicu chain attack.",
+        playstyle: "Sub-DPS Elation yang memberikan kontrol Freeze sekaligus mendongkrak damage Follow-Up tim." },
+      { name: "Phainon", rarity: 5, path: "Destruction", element: "Physical", role: "Coreflame Territory Hypercarry",
+        relic: "4pc Wavestrider Captain", planar: "2pc Arcadia of Woven Dreams", lightcone: "Thus Burns the Dawn / On the Fall of an Aeon",
+        teammates: ["Sunday", "Cerydra", "Bronya", "Dan Heng • Permansor Terrae"],
+        rotation: "Terima buff target tunggal dari rekan tim untuk mengumpulkan 12 Coreflame → Aktifkan Ultimate untuk membuka Territory dan bertarung solo dengan 3 skill khusus.",
+        playstyle: "Setiap buff atau heal yang ditargetkan langsung ke Phainon akan mempercepat pengisian Coreflame." },
+      { name: "Rappa", rarity: 5, path: "Erudition", element: "Imaginary", role: "AoE Imaginary Super Break Ninja",
+        relic: "4pc Iron Cavalry Against the Scourge", planar: "2pc Forge of the Kalpagni Lantern / Talia", lightcone: "Ninjutsu Inscription: Dazzling Evilbreaker / After the Charmony Fall",
+        teammates: ["Fugue", "Ruan Mei", "Trailblazer (Harmony)", "Lingsha"],
+        rotation: "Aktifkan Ultimate Sealform → Dapatkan 3 serangan Enhanced Basic ATK berturut-turut yang mengabaikan tipe Weakness untuk menghancurkan Toughness AoE.",
+        playstyle: "Sangat unggul melawan kelompok musuh banyak berkat mekanisme penyimpanan Charge saat musuh terkena Weakness Break." },
+      { name: "Rin Tohsaka", rarity: 5, path: "Erudition", element: "Quantum", collab: "Kolaborasi Fate/stay night", role: "Jewel Magecraft AoE Burst DPS",
+        relic: "4pc Genius of Brilliant Stars / 4pc Scholar Lost in Erudition", planar: "2pc Sigonia / Rutilant Arena", lightcone: "Gandr of the Crimson Gem / Today Is Another Peaceful Day",
+        teammates: ["Sparkle", "Tribbie", "Silver Wolf", "Fu Xuan"],
+        rotation: "Konversi SP berlebih menjadi Gem Charge lewat Skill → Lepaskan Gandr Barrage AoE → Ultimate mengonsumsi seluruh Gem untuk ledakan Quantum multi-elemen.",
+        playstyle: "Semakin banyak SP yang dikonsumsi tim, semakin cepat stok permata sihir Rin terisi." },
+      { name: "Robin", rarity: 5, path: "Harmony", element: "Physical", role: "Teamwide 100% Action Advance Buffer",
+        relic: "2pc Musketeer + 2pc Prisoner", planar: "2pc Lushaka / Sprightly Vonwacq", lightcone: "Flowing Nightglow / For Tomorrow's Journey",
+        teammates: ["Feixiao", "Aventurine", "Topaz & Numby", "Aglaea"],
+        rotation: "Skill di giliran pertama → Aktifkan Ultimate Concerto segera setelah seluruh rekan selesai bertindak agar semua rekan langsung maju giliran 100%.",
+        playstyle: "Memberikan tambahan damage pada setiap serangan rekan tim dan menggandakan jumlah aksi satu tim." },
+      { name: "Robin • Summeretto", rarity: 5, path: "Remembrance", element: "Wind", role: "Seaside Songbird Memosprite Buffer",
+        relic: "4pc Hero of Triumphant Song / 4pc Sacerdos", planar: "2pc Lushaka, the Sunken Seas", lightcone: "Serenade by the Azure Tide / Victory In a Blink",
+        teammates: ["Aglaea", "Castorice", "Saber", "Hyacine"],
+        rotation: "Panggil Memosprite Tidal Dove → Skill memberikan Wind RES PEN & Speed tim → Ultimate melantunkan lagu musim panas yang memajukan aksi seluruh Memosprite.",
+        playstyle: "Variasi Remembrance dari Robin yang berfokus pada penguatan kecepatan dan serangan gabungan Memosprite." },
+      { name: "Ruan Mei", rarity: 5, path: "Harmony", element: "Ice", role: "Universal Break & RES PEN Buffer",
+        relic: "4pc Watchmaker, Master of Dream Machinations", planar: "2pc Sprightly Vonwacq / Talia", lightcone: "Past Self in Mirror / Memories of the Past",
+        teammates: ["Firefly", "Boothill", "Rappa", "Kafka"],
+        rotation: "Skill setiap 3 giliran (+50% Weakness Break Efficiency) → Basic ATK 2x → Ultimate untuk All-Type RES PEN dan memperpanjang durasi Break musuh.",
+        playstyle: "Wajib di tim Super Break dan sangat fleksibel di hampir semua komposisi tim." },
+      { name: "Saber", rarity: 5, path: "Destruction", element: "Wind", collab: "Kolaborasi Fate/stay night", role: "Excalibur Core Resonance Hypercarry",
+        relic: "4pc Wavestrider Captain / 4pc Scholar Lost in Erudition", planar: "2pc Rutilant Arena", lightcone: "A Thankless Coronation / On the Fall of an Aeon",
+        teammates: ["Sunday", "Robin", "Cerydra", "Huohuo"],
+        rotation: "Kumpulkan Core Resonance lewat Skill dan Ultimate rekan → Aktifkan Excalibur (Ultimate) untuk serangan Wind AoE + bounce damage masif → Enhanced Basic ATK.",
+        playstyle: "Setiap Ultimate yang digunakan rekan satu tim akan mengisi stack Core Resonance milik Saber." },
+      { name: "Seele", rarity: 5, path: "The Hunt", element: "Quantum", role: "Resurgence Extra-Turn Carry",
+        relic: "4pc Genius of Brilliant Stars", planar: "2pc Rutilant Arena", lightcone: "In the Night / Cruising in the Stellar Sea",
+        teammates: ["Sparkle", "Silver Wolf", "Tingyun", "Fu Xuan"],
+        rotation: "Tumbangkan musuh kecil dengan Skill/Basic untuk memicu Resurgence (+1 giliran ekstra + buff Quantum DMG) → Arahkan serangan bonus ke bos utama.",
+        playstyle: "Manfaatkan musuh minion di sekitar bos sebagai pemicu giliran ekstra beruntun." },
+      { name: "Silver Wolf", rarity: 5, path: "Nihility", element: "Quantum", role: "Weakness Implant & Single-Target DEF Shred",
+        relic: "4pc Genius of Brilliant Stars / 4pc Eagle", planar: "2pc Lushaka / Pan-Cosmic", lightcone: "Incessant Rain / Before the Tutorial Mission Starts",
+        teammates: ["Acheron", "Seele", "Archer", "Dr. Ratio"],
+        rotation: "Skill untuk menanamkan Weakness sesuai elemen tim → Ultimate menurunkan DEF musuh hingga 45%+ → Basic ATK untuk menanamkan Bug debuff.",
+        playstyle: "Memungkinkan DPS tetap menembus Toughness musuh meskipun musuh awalnya tidak memiliki kelemahan elemen tersebut." },
+      { name: "Silver Wolf LV.999", rarity: 5, path: "Elation", element: "Imaginary", role: "Glitch Cheat-Code Follow-Up Hacker",
+        relic: "4pc Grand Duke of Joyous Pandemonium", planar: "2pc Duran / Izumo Gensei", lightcone: "God Mode Unlocked! / Curtain Call of Ecstasy",
+        teammates: ["Aeon ★ Aha", "Sparxie", "Robin", "Aventurine"],
+        rotation: "Skill meretas Action Bar musuh dan memasang Glitch Mark → Setiap serangan rekan memicu Follow-Up piksel Imaginary acak → Ultimate menggandakan hit count tim.",
+        playstyle: "Menyulap medan tempur dengan efek cheat-code yang memicu serangan lanjutan ekstra tiap kali musuh terkena debuff." },
+      { name: "Sparkle", rarity: 5, path: "Harmony", element: "Quantum", role: "SP Generator & CRIT DMG Buffer",
+        relic: "4pc Sacerdos' Relived Ordeal", planar: "2pc Broken Keel / Lushaka", lightcone: "Earthly Escapade / Dance! Dance! Dance!",
+        teammates: ["Dan Heng • Imbibitor Lunae", "Archer", "Seele", "Qingque"],
+        rotation: "Spam Skill setiap giliran ke Main DPS untuk memajukan aksinya 50% dan mentransfer CRIT DMG → Ultimate memulihkan 4 SP instan.",
+        playstyle: "Menaikkan batas maksimal SP tim menjadi 7 poin dan memaksimalkan potensi Hypercarry boros SP." },
+      { name: "Sparxie", rarity: 5, path: "Elation", element: "Fire", role: "Firework Frenzy Follow-Up DPS",
+        relic: "4pc Grand Duke of Joyous Pandemonium", planar: "2pc Duran, Dynasty of Running Wolves", lightcone: "Dazzled by a Flowery World / Curtain Call of Ecstasy",
+        teammates: ["Aeon ★ Aha", "Robin", "Yao Guang", "Aventurine"],
+        rotation: "Spam Skill untuk memicu Engagement & tumpukan Banger → Lepaskan rentetan kembang api Follow-Up Fire ke seluruh musuh → Ultimate memperpanjang pesta kembang api.",
+        playstyle: "Membutuhkan suplai SP dan pemicu Follow-Up rekan agar ledakan kembang api Elation terus menyala." },
+      { name: "Sunday", rarity: 5, path: "Harmony", element: "Imaginary", role: "Summon & Hypercarry 100% Advance Support",
+        relic: "4pc Sacerdos' Relived Ordeal", planar: "2pc Lushaka, the Sunken Seas", lightcone: "A Grounded Ascent / But the Battle Isn't Over",
+        teammates: ["Aglaea", "Phainon", "Jing Yuan", "Mydei"],
+        rotation: "Gunakan Skill pada DPS utama untuk memajukan aksi karakter sekaligus Summon/Memosprite miliknya 100% → Ultimate memulihkan Energy & CRIT DMG.",
+        playstyle: "Support nomor satu untuk karakter dengan Summon/Memosprite serta sangat SP-netral jika memakai Signature Light Cone." },
+      { name: "The Dahlia", rarity: 5, path: "Nihility", element: "Fire", role: "Super Break Enabler (Pre-Break Trigger)",
+        relic: "4pc Iron Cavalry Against the Scourge", planar: "2pc Forge of the Kalpagni Lantern", lightcone: "Never Forget Her Flame / Resolution Shines As Pearls of Sweat",
+        teammates: ["Firefly", "Fugue", "Ruan Mei", "Lingsha"],
+        rotation: "Skill membuka Zone 3 giliran (+Break Efficiency) → Ultimate menanamkan elemen rekan Dance Partner ke semua musuh & menurunkan DEF → Memicu Super Break bahkan sebelum bar musuh pecah.",
+        playstyle: "Mengubah cara main tim Super Break karena damage Super Break langsung aktif sejak pukulan pertama." },
+      { name: "The Herta", rarity: 5, path: "Erudition", element: "Ice", role: "Interpretation Stack AoE Hypercarry",
+        relic: "4pc Scholar Lost in Erudition", planar: "2pc Izumo Gensei and Takama Divine Realm", lightcone: "Into the Unreachable Veil / Today Is Another Peaceful Day",
+        teammates: ["Anaxa", "Jade", "Tribbie", "Lingsha"],
+        rotation: "Rekan Erudition menyerang untuk menumpuk Interpretation pada musuh → Ultimate The Herta memindahkan stack tertinggi ke bos → Enhanced Skill untuk ledakan AoE.",
+        playstyle: "Wajib dipasangkan dengan minimal 1 karakter Erudition lain untuk membuka bonus +80% CRIT DMG tim." },
+      { name: "Topaz & Numby", rarity: 5, path: "The Hunt", element: "Fire", role: "Follow-Up Amplifier & Sub-DPS",
+        relic: "4pc The Ashblazing Grand Duke", planar: "2pc Duran, Dynasty of Running Wolves", lightcone: "Worrisome, Blissful / Cruising in the Stellar Sea",
+        teammates: ["Feixiao", "Dr. Ratio", "Robin", "Aventurine"],
+        rotation: "Tandai bos dengan Proof of Debt (Skill) → Setiap Follow-Up rekan memajukan aksi Numby 50% → Basic ATK juga dihitung sebagai Follow-Up sehingga sangat hemat SP.",
+        playstyle: "Jantung dari tim Follow-Up Attack yang menaikkan damage Follow-Up musuh sebesar 50%." },
+
+      // === 5 VARIASI TRAILBLAZER (BINTANG 5) ===
+      { name: "Trailblazer (Destruction)", rarity: 5, path: "Destruction", element: "Physical", role: "Physical Blast & Single-Target DPS",
+        relic: "4pc Champion of Streetwise Boxing", planar: "2pc Rutilant Arena", lightcone: "On the Fall of an Aeon (S5)",
+        teammates: ["Tingyun", "Bronya", "Pela", "Natasha"],
+        rotation: "Skill saat musuh ≥2 target → Basic ATK untuk SP → Pilih mode Ultimate Single atau Blast sesuai situasi.",
+        playstyle: "Fokus memecahkan Weakness Physical untuk mengumpulkan stack ATK pasif." },
+      { name: "Trailblazer (Preservation)", rarity: 5, path: "Preservation", element: "Fire", role: "Taunt Tank & Frequent Micro-Shielder",
+        relic: "4pc Knight of Purity Palace", planar: "2pc Belobog of the Architects", lightcone: "Trend of the Universal Market / Texture of Memories",
+        teammates: ["Acheron", "Pela", "Tingyun", "Natasha"],
+        rotation: "Skill untuk memaksa musuh menyerang Trailblazer (Taunt) & mengurangi damage masuk → Setiap aksi Basic/Skill/Ultimate otomatis memberi perisai kecil ke seluruh tim.",
+        playstyle: "Sangat berguna untuk menarik serangan tunggal bos dan memicu debuff Burn dengan Light Cone Trend." },
+      { name: "Trailblazer (Harmony)", rarity: 5, path: "Harmony", element: "Imaginary", role: "Super Break Enabler & Break Buffer",
+        relic: "4pc Watchmaker, Master of Dream Machinations", planar: "2pc Talia / Forge of the Kalpagni Lantern", lightcone: "Memories of the Past / Dance! Dance! Dance!",
+        teammates: ["Firefly", "Rappa", "Ruan Mei", "Gallagher"],
+        rotation: "Skill untuk mengikis Toughness Imaginary secara masif → Aktifkan Ultimate Backup Dancer agar seluruh serangan tim ke musuh Broken berubah menjadi Super Break DMG.",
+        playstyle: "Karakter gratis terbaik untuk membuka mekanisme tim Super Break." },
+      { name: "Trailblazer (Remembrance)", rarity: 5, path: "Remembrance", element: "Ice", role: "Mem Support & True DMG Enabler",
+        relic: "4pc Hero of Triumphant Song / 2pc Messenger + 2pc Sacerdos", planar: "2pc Lushaka, the Sunken Seas", lightcone: "Victory In a Blink (S5) / Sweat Now, Cry Less",
+        teammates: ["Castorice", "Aglaea", "The Herta", "Hyacine"],
+        rotation: "Panggil Mem ke medan tempur → Kumpulkan Charge lewat regenerasi Energy tim → Mem memajukan aksi Main DPS 100% dan memberi buff True DMG.",
+        playstyle: "Support F2P luar biasa kuat yang memberikan efek True DMG pada setiap serangan DPS utama." },
+      { name: "Trailblazer (Elation)", rarity: 5, path: "Elation", element: "Lightning", role: "Astral Trickster Follow-Up Enabler",
+        relic: "4pc Grand Duke of Joyous Pandemonium", planar: "2pc Duran, Dynasty of Running Wolves", lightcone: "Trail of Starlight Pranks / Cruising in the Stellar Sea",
+        teammates: ["Aeon ★ Aha", "Sparxie", "Robin", "Aventurine"],
+        rotation: "Skill memasang Starlight Mark pada musuh → Setiap kali rekan melakukan serangan lanjutan, Trailblazer memicu sambaran petir Elation ekstra → Ultimate memajukan aksi seluruh unit Elation.",
+        playstyle: "Membuka akses tim Follow-Up Elation dengan frekuensi serangan Lightning beruntun." },
+
+      { name: "Tribbie", rarity: 5, path: "Harmony", element: "Quantum", role: "RES PEN & Follow-Up Zone Support",
+        relic: "4pc Poet of Mourning Collapse", planar: "2pc Bone Collection's Serene Demesne", lightcone: "If Time Were a Flower / Dance! Dance! Dance!",
+        teammates: ["The Herta", "Castorice", "Mydei", "Argenti"],
+        rotation: "Skill mengaktifkan Numinosity (+24% All-Type RES PEN) → Ultimate membuka Zone tambahan damage → Picu Follow-Up setiap rekan melancarkan Ultimate.",
+        playstyle: "Sangat kuat di tim AoE karena setiap musuh yang terkena Ultimate rekan memicu serangan lanjutan Tribbie." },
+      { name: "Welt", rarity: 5, path: "Nihility", element: "Imaginary", role: "Slow & Imprisonment Control",
+        relic: "4pc Pioneer Diver of Dead Waters", planar: "2pc Pan-Cosmic Commercial Enterprise", lightcone: "In the Name of the World / Good Night and Sleep Well",
+        teammates: ["Acheron", "Ruan Mei", "Sunday", "Aventurine"],
+        rotation: "Skill memperlambat SPD musuh → Interupsi aksi kedua bos menggunakan Ultimate agar giliran musuh tertunda (Imprisonment).",
+        playstyle: "Mengendalikan tempo pertarungan dengan menunda Action Value musuh secara drastis." },
+      { name: "Yanqing", rarity: 5, path: "The Hunt", element: "Ice", role: "Crit-Buffed Ice Single-Target DPS",
+        relic: "4pc Hunter of Glacial Forest / 4pc Scholar", planar: "2pc Rutilant Arena", lightcone: "Sleep Like the Dead / Cruising in the Stellar Sea",
+        teammates: ["Aventurine", "Gepard", "Tingyun", "Robin"],
+        rotation: "Wajib dilindungi Shield agar pasif Soulsteel Sync tidak hilang → Skill → Ultimate saat Soulsteel Sync aktif untuk CRIT Rate +60% & CRIT DMG masif.",
+        playstyle: "Tidak boleh terkena damage HP sama sekali agar status Soulsteel Sync tetap aktif." },
+      { name: "Yao Guang", rarity: 5, path: "Elation", element: "Physical", role: "Divination Follow-Up Tactician",
+        relic: "4pc Grand Duke of Joyous Pandemonium / 4pc Messenger", planar: "2pc Lushaka / Duran", lightcone: "When She Decided to See / Curtain Call of Ecstasy",
+        teammates: ["Evanescia", "Sparxie", "Aeon ★ Aha", "Aventurine"],
+        rotation: "Skill membaca ramalan pertarungan untuk meningkatkan Elation & Follow-Up DMG tim → Ultimate memicu bonus Punchline & serangan lanjutan serentak.",
+        playstyle: "Support/Sub-DPS taktis yang mengoptimalkan pemicu Follow-Up dan damage Elation seluruh tim." },
+      { name: "Yunli", rarity: 5, path: "Destruction", element: "Physical", role: "Active Parry Counter-Attack DPS",
+        relic: "4pc The Wind-Soaring Valorous", planar: "2pc Duran, Dynasty of Running Wolves", lightcone: "Dance at Sunset / On the Fall of an Aeon",
+        teammates: ["Robin", "Sunday", "Tingyun", "Huohuo"],
+        rotation: "Aktifkan Ultimate tepat sebelum musuh menyerang untuk memasuki stance Parry → Melancarkan Intuit: Cull yang sangat sakit saat dipukul musuh.",
+        playstyle: "Membutuhkan ketepatan waktu menekan Ultimate tepat saat giliran musuh akan menyerang." },
+
+      // === BINTANG 4 ===
+      { name: "Arlan", rarity: 4, path: "Destruction", element: "Lightning", role: "Zero-SP Low-HP Berserker",
+        relic: "4pc Band of Sizzling Thunder / 4pc Longevous Disciple", planar: "2pc Rutilant Arena", lightcone: "A Secret Vow / On the Fall of an Aeon",
+        teammates: ["Aventurine", "Gepard", "Sunday", "Tingyun"],
+        rotation: "Gunakan Skill tanpa mengonsumsi SP (mengorbankan HP) → Jaga HP rendah di balik perisai tebal Shielder agar bonus DMG pasif maksimal.",
+        playstyle: "Tidak pernah memakai Skill Point, tetapi wajib dilindungi Shielder murni (bukan Healer)." },
+      { name: "Asta", rarity: 4, path: "Harmony", element: "Fire", role: "Teamwide SPD & ATK Buffer",
+        relic: "4pc Messenger Traversing Hackerspace", planar: "2pc Fleet of the Ageless / Lushaka", lightcone: "Memories of the Past / Meshing Cogs (S5)",
+        teammates: ["Firefly", "Kafka", "Himeko", "Gallagher"],
+        rotation: "Skill memantul ke musuh Fire untuk mengumpulkan stack Charging (ATK buff) → Ultimate memberi +50 SPD ke seluruh tim selama 2 giliran.",
+        playstyle: "Sangat efektif mempercepat rotasi seluruh tim dan mengikis Toughness musuh Fire." },
+      { name: "Dan Heng", rarity: 4, path: "The Hunt", element: "Wind", role: "Single-Target Wind DPS",
+        relic: "4pc Eagle of Twilight Line", planar: "2pc Rutilant Arena", lightcone: "Cruising in the Stellar Sea / Swordplay",
+        teammates: ["Bronya", "Tingyun", "Welt", "Natasha"],
+        rotation: "Skill untuk memicu Slow saat CRIT → Terima buff dari rekan untuk mengaktifkan Wind RES PEN → Ultimate ke musuh yang terkena Slow.",
+        playstyle: "Pastikan menerima buff dari Support tepat sebelum melepaskan Ultimate." },
+      { name: "Gallagher", rarity: 4, path: "Abundance", element: "Fire", role: "SP-Positive Break Healer",
+        relic: "4pc Iron Cavalry / 2pc Messenger + 2pc Thief", planar: "2pc Forge of the Kalpagni Lantern", lightcone: "What Is Real? / Quid Pro Quo (S5)",
+        teammates: ["Firefly", "Acheron", "Castorice", "Ruan Mei"],
+        rotation: "Basic ATK untuk SP → Ultimate menanamkan Besotted pada semua musuh + Advance Action 100% → Enhanced Basic ATK untuk mengikis Toughness besar dan menyembuhkan tim.",
+        playstyle: "Karakter Bintang 4 tier atas yang menghasilkan banyak SP, debuff untuk Acheron, dan heal besar di tim Break." },
+      { name: "Guinaifen", rarity: 4, path: "Nihility", element: "Fire", role: "Firekiss Vulnerability & Burn DoT",
+        relic: "4pc Prisoner in Deep Confinement", planar: "2pc Firmament Frontline: Glamoth", lightcone: "Good Night and Sleep Well / Resolution Shines As Pearls of Sweat",
+        teammates: ["Kafka", "Acheron", "Himeko", "Gallagher"],
+        rotation: "Skill menyebarkan Burn ke 3 musuh → Setiap musuh terkena damage Burn menambah stack Firekiss (meningkatkan DMG yang diterima musuh) → Ultimate meledakkan Burn.",
+        playstyle: "Sub-DPS serbaguna untuk tim DoT maupun pengisi debuff Acheron." },
+      { name: "Hanya", rarity: 4, path: "Harmony", element: "Physical", role: "SP Recovery & Single-Target SPD/ATK Buffer",
+        relic: "4pc Messenger Traversing Hackerspace", planar: "2pc Broken Keel / Lushaka", lightcone: "Dance! Dance! Dance! / Planetary Rendezvous",
+        teammates: ["Dan Heng • Imbibitor Lunae", "Archer", "Argenti", "Tingyun"],
+        rotation: "Tanamkan Burden pada musuh lewat Skill → Setiap 2 serangan rekan memulihkan 1 SP → Ultimate meningkatkan SPD dan ATK DPS utama.",
+        playstyle: "Alternatif Bintang 4 terbaik untuk tim yang membutuhkan suplai Skill Point tambahan." },
+      { name: "Herta", rarity: 4, path: "Erudition", element: "Ice", role: "Pure Fiction Kuru-Kuru AoE Sweeper",
+        relic: "4pc The Ashblazing Grand Duke / 4pc Hunter of Glacial Forest", planar: "2pc Sigonia, the Unclaimed Desolation", lightcone: "The Birth of the Self / Today Is Another Peaceful Day",
+        teammates: ["The Herta", "Jade", "Himeko", "Robin"],
+        rotation: "Serang musuh hingga HP di bawah 50% untuk memicu Follow-Up berputar otomatis secara berantai → Ultimate untuk menyapu sisa gelombang.",
+        playstyle: "Karakter gratis yang menjadi ratu mode Pure Fiction." },
+      { name: "Hook", rarity: 4, path: "Destruction", element: "Fire", role: "Burn-Synergy Fire DPS",
+        relic: "4pc Firesmith of Lava-Forging / 4pc Pioneer Diver", planar: "2pc Rutilant Arena", lightcone: "On the Fall of an Aeon / Woof! Walk Time!",
+        teammates: ["Guinaifen", "Asta", "Tingyun", "Gallagher"],
+        rotation: "Skill menanamkan Burn → Ultimate memperkuat Skill berikutnya menjadi serangan Blast (3 target) dan memajukan aksi Hook.",
+        playstyle: "Menyerang musuh yang sudah terkena status Burn akan memberi bonus damage Fire tambahan dan Energy." },
+      { name: "Luka", rarity: 4, path: "Nihility", element: "Physical", role: "Single-Target Bleed & Break Detonator",
+        relic: "4pc Prisoner in Deep Confinement / 4pc Thief", planar: "2pc Talia / Glamoth", lightcone: "Resolution Shines As Pearls of Sweat / Good Night and Sleep Well",
+        teammates: ["Kafka", "Boothill", "Ruan Mei", "Gallagher"],
+        rotation: "Skill menanamkan Bleed tinggi → Kumpulkan 2 stack Fighting Will → Enhanced Basic ATK meledakkan Bleed secara instan → Ultimate meningkatkan DMG yang diterima bos.",
+        playstyle: "Sangat mematikan melawan bos tunggal dengan kelemahan Physical karena Bleed berskala dari Max HP musuh." },
+      { name: "Lynx", rarity: 4, path: "Abundance", element: "Quantum", role: "Teamwide Cleanse & Aggro Healer",
+        relic: "4pc Passerby of Wandering Cloud / 2pc Messenger + 2pc Longevous", planar: "2pc Broken Keel", lightcone: "Post-Op Conversation / Shared Feeling",
+        teammates: ["Clara", "Blade", "Yunli", "Tingyun"],
+        rotation: "Skill ke karakter Destruction/Preservation untuk menaikkan Max HP dan peluang diserang musuh → Ultimate menghapus 1 debuff dari seluruh tim sekaligus.",
+        playstyle: "Healer terbaik untuk Clara dan Blade karena meningkatkan peluang mereka diserang musuh." },
+
+      // === 2 VARIASI MARCH 7TH (BINTANG 4) ===
+      { name: "March 7th (Preservation)", rarity: 4, path: "Preservation", element: "Ice", role: "Single-Target Shielder & Freeze Control",
+        relic: "4pc Knight of Purity Palace", planar: "2pc Belobog of the Architects", lightcone: "Moment of Victory / Day One of My New Life",
+        teammates: ["Clara", "Lynx", "Tingyun", "Pela"],
+        rotation: "Berikan Shield ke karakter Aggro tinggi → Counter otomatis setiap rekan ber-shield diserang → Ultimate untuk membekukan seluruh musuh.",
+        playstyle: "Meningkatkan peluang rekan ber-shield diserang musuh sekaligus memberikan serangan balasan Ice." },
+      { name: "March 7th (The Hunt)", rarity: 4, path: "The Hunt", element: "Imaginary", role: "Shifu-Linked Sub-DPS & Toughness Breaker",
+        relic: "4pc Musketeer of Wild Wheat / 4pc Iron Cavalry", planar: "2pc Rutilant Arena / Duran", lightcone: "Swordplay / Cruising in the Stellar Sea",
+        teammates: ["Feixiao", "Robin", "Firefly", "Aventurine"],
+        rotation: "Pilih Main DPS sebagai Shifu di awal pertarungan → Basic ATK setiap giliran (sangat SP-positif) → Saat Charge mencapai 7, langsung bertindak dan melancarkan Enhanced Basic ATK.",
+        playstyle: "Meniru elemen Shifu untuk mengikis Toughness musuh sekaligus menjadi partner Bintang 4 terbaik bagi Feixiao." },
+
+      { name: "Misha", rarity: 4, path: "Destruction", element: "Ice", role: "SP-Charged Bounce Freeze DPS",
+        relic: "4pc Scholar Lost in Erudition / 4pc Pioneer Diver", planar: "2pc Inert Salsotto / Rutilant Arena", lightcone: "On the Fall of an Aeon / Indelible Promise",
+        teammates: ["Sparkle", "Tingyun", "Pela", "Gallagher"],
+        rotation: "Setiap SP yang digunakan rekan tim menambah hit Ultimate Misha (hingga 10 hit) → Lepaskan Ultimate untuk membekukan target dan menghancurkan Toughness Ice.",
+        playstyle: "Semakin boros SP tim kamu, semakin banyak jumlah serangan pantulan Ultimate Misha." },
+      { name: "Moze", rarity: 4, path: "The Hunt", element: "Lightning", role: "Shadow Depart Follow-Up Sub-DPS",
+        relic: "4pc Pioneer Diver of Dead Waters / 4pc The Wind-Soaring Valorous", planar: "2pc Duran, Dynasty of Running Wolves", lightcone: "Shadowed by Night / Swordplay",
+        teammates: ["Feixiao", "Robin", "Dr. Ratio", "Aventurine"],
+        rotation: "Tandai musuh dengan Skill hingga Moze masuk status Departed (menghilang dari Action Bar) → Setiap serangan rekan memicu Follow-Up petir Moze dari bayangan.",
+        playstyle: "Sangat kuat di tim Feixiao dan Dr. Ratio karena menyumbang banyak hit Follow-Up serta debuff." },
+      { name: "Natasha", rarity: 4, path: "Abundance", element: "Physical", role: "Starter Healer & Single Cleanse",
+        relic: "4pc Passerby of Wandering Cloud", planar: "2pc Fleet of the Ageless", lightcone: "Post-Op Conversation / Shared Feeling",
+        teammates: ["Trailblazer (Destruction)", "Dan Heng", "Asta", "Pela"],
+        rotation: "Basic ATK untuk SP → Gunakan Skill untuk menghapus debuff pada 1 rekan → Simpan Ultimate untuk pemulihan darurat seluruh tim.",
+        playstyle: "Healer awal permainan yang andal dengan kebutuhan biaya Energy Ultimate rendah (90 Energy)." },
+      { name: "Pela", rarity: 4, path: "Nihility", element: "Ice", role: "AoE DEF Shred & Buff Dispel Support",
+        relic: "4pc Eagle of Twilight Line / 2pc Messenger + 2pc Guard", planar: "2pc Lushaka / Broken Keel", lightcone: "Resolution Shines As Pearls of Sweat / Before the Tutorial Mission Starts",
+        teammates: ["Acheron", "Jingliu", "Dr. Ratio", "Aventurine"],
+        rotation: "Spam Basic ATK untuk SP positif (mengisi Energy dari Talent setiap menyerang musuh ber-debuff) → Ultimate menurunkan DEF seluruh musuh hingga 40%+.",
+        playstyle: "Salah satu karakter Bintang 4 terbaik sepanjang masa karena AoE DEF shred-nya cocok di hampir semua tim." },
+      { name: "Qingque", rarity: 4, path: "Erudition", element: "Quantum", role: "Tile-Drawing Quantum Blast Gambler",
+        relic: "4pc Genius of Brilliant Stars / 4pc Poet", planar: "2pc Rutilant Arena", lightcone: "Today Is Another Peaceful Day / Geniuses' Repose",
+        teammates: ["Sparkle", "Silver Wolf", "Tingyun", "Fu Xuan"],
+        rotation: "Gunakan Skill berulang kali untuk menarik ubin mahjong dan menumpuk buff DMG → Saat mendapat 4 ubin sama (Hidden Hand), lepaskan Enhanced Basic ATK AoE.",
+        playstyle: "Membutuhkan dukungan SP melimpah dari Sparkle untuk memaksimalkan potensi damage Quantum." },
+      { name: "Sampo", rarity: 4, path: "Nihility", element: "Wind", role: "Wind Shear Stack & DoT Vulnerability",
+        relic: "4pc Prisoner in Deep Confinement", planar: "2pc Firmament Frontline: Glamoth", lightcone: "Eyes of the Prey / Good Night and Sleep Well",
+        teammates: ["Kafka", "Black Swan", "Ruan Mei", "Huohuo"],
+        rotation: "Skill memantul untuk menumpuk 5 stack Wind Shear → Ultimate meningkatkan seluruh DoT yang diterima musuh selama 2 giliran.",
+        playstyle: "Pengikis Toughness Wind yang sangat cepat dan menjadi alternatif solid sebelum memiliki Black Swan." },
+      { name: "Serval", rarity: 4, path: "Erudition", element: "Lightning", role: "AoE Shock & The Herta Battery",
+        relic: "4pc Eagle of Twilight Line / 4pc Band of Sizzling Thunder", planar: "2pc Lushaka / Izumo Gensei", lightcone: "Passkey (S5) / Today Is Another Peaceful Day",
+        teammates: ["The Herta", "Tribbie", "Kafka", "Lingsha"],
+        rotation: "Gunakan Skill & Ultimate berbiaya Energy sangat murah untuk menyerang semua musuh berulang kali → Memperpanjang durasi Shock dan mengisi stack The Herta.",
+        playstyle: "Dengan build SPD tinggi dan Light Cone Passkey, Serval dapat melepaskan Ultimate hampir setiap giliran." },
+      { name: "Sushang", rarity: 4, path: "The Hunt", element: "Physical", role: "Weakness-Broken Physical Burst DPS",
+        relic: "4pc Champion of Streetwise Boxing / 4pc Iron Cavalry", planar: "2pc Rutilant Arena / Talia", lightcone: "Swordplay / Cruising in the Stellar Sea",
+        teammates: ["Ruan Mei", "Fugue", "Tingyun", "Gallagher"],
+        rotation: "Saat musuh dalam kondisi Weakness Broken, Skill Sushang tidak mengonsumsi SP dan menjamin pemicuan Sword Stance → Skill → Ultimate (Advance 100%) → Skill.",
+        playstyle: "Sangat kuat menghukum musuh Physical yang baru saja pecah bar Toughness-nya." },
+      { name: "Tingyun", rarity: 4, path: "Harmony", element: "Lightning", role: "ATK Buffer & 50–60 Energy Battery",
+        relic: "4pc Messenger Traversing Hackerspace / 4pc Sacerdos", planar: "2pc Lushaka / Broken Keel", lightcone: "Dance! Dance! Dance! / Meshing Cogs (S5)",
+        teammates: ["Phainon", "Jing Yuan", "Argenti", "Dan Heng • Imbibitor Lunae"],
+        rotation: "Skill memberikan Benediction (ATK buff) pada DPS selama 3 giliran → Basic ATK 2x → Ultimate mengisi 50–60 Energy DPS utama secara instan.",
+        playstyle: "Support Bintang 4 legendaris yang mempercepat siklus Ultimate Main DPS." },
+      { name: "Xueyi", rarity: 4, path: "Destruction", element: "Quantum", role: "Hybrid Crit & Quantum Break DPS",
+        relic: "4pc Genius of Brilliant Stars / 4pc Iron Cavalry", planar: "2pc Talia / Inert Salsotto", lightcone: "Indelible Promise / On the Fall of an Aeon",
+        teammates: ["Fugue", "Ruan Mei", "Sparkle", "Fu Xuan"],
+        rotation: "Kikis Toughness musuh dengan Skill dan Ultimate (mengabaikan tipe Weakness) → Setiap 8 stack Karma otomatis memicu Follow-Up tebasan berantai.",
+        playstyle: "Break Effect Xueyi otomatis dikonversi menjadi Bonus DMG% hingga 240%." },
+      { name: "Yukong", rarity: 4, path: "Harmony", element: "Imaginary", role: "Massive CRIT Rate & CRIT DMG Burst Buffer",
+        relic: "4pc Messenger Traversing Hackerspace", planar: "2pc Broken Keel", lightcone: "Planetary Rendezvous / Past and Future",
+        teammates: ["Dan Heng • Imbibitor Lunae", "Dr. Ratio", "Welt", "Aventurine"],
+        rotation: "Atur kecepatan tim agar 2 DPS bertindak tepat setelah Yukong menggunakan Skill → Aktifkan Ultimate saat Roaring Bowstrings aktif untuk +29% CRIT Rate & +70% CRIT DMG.",
+        playstyle: "Membutuhkan pengaturan SPD tim (speed tuning) yang presisi agar buff tidak terbuang pada karakter Support." }
+    ];
+
+    let activePath = "ALL";
+    let activeElement = "ALL";
+    let activeRarity = "ALL";
+    let currentSlide = 0;
+
+    function initUI() {
+      const pathDropdown = document.getElementById("pathDropdown");
+      const elementDropdown = document.getElementById("elementDropdown");
+      const pathChips = document.getElementById("pathChips");
+      const elementChips = document.getElementById("elementChips");
+      const pathsGrid = document.getElementById("pathsGrid");
+
+      pathDropdown.innerHTML = `<button class="dropdown-item" onclick="selectPathFilter('ALL')"><span>Semua Path</span><span>(9)</span></button>`;
+      pathChips.innerHTML = `<button class="filter-chip active" data-path="ALL" onclick="selectPathFilter('ALL')">Semua Path</button>`;
+
+      PATHS.forEach(p => {
+        const count = CHARACTER_LIST.filter(c => c.path === p.name).length;
+        pathDropdown.innerHTML += `
+          <button class="dropdown-item" onclick="selectPathFilter('${p.name}')">
+            <span>${p.name}</span>
+            <span style="font-size:0.74rem; color:var(--gold);">${count} unit</span>
+          </button>`;
+
+        pathChips.innerHTML += `
+          <button class="filter-chip" data-path="${p.name}" onclick="selectPathFilter('${p.name}')">${p.name} (${count})</button>`;
+
+        pathsGrid.innerHTML += `
+          <div class="path-card" onclick="selectPathFilter('${p.name}')">
+            <div class="path-card-head">
+              <h3>${p.name}</h3>
+              <span class="path-role">${p.role}</span>
+            </div>
+            <p>${p.desc}</p>
+          </div>`;
+      });
+
+      elementDropdown.innerHTML = `<button class="dropdown-item" onclick="selectElementFilter('ALL')"><span>Semua Elemen</span><span>(7)</span></button>`;
+      elementChips.innerHTML = `<button class="filter-chip active" data-element="ALL" onclick="selectElementFilter('ALL')">Semua Elemen</button>`;
+
+      ELEMENTS.forEach(el => {
+        const count = CHARACTER_LIST.filter(c => c.element === el).length;
+        elementDropdown.innerHTML += `
+          <button class="dropdown-item" onclick="selectElementFilter('${el}')">
+            <span>${el}</span>
+            <span style="color:var(--sky-blue); font-size:0.75rem;">${count} unit</span>
+          </button>`;
+
+        elementChips.innerHTML += `
+          <button class="filter-chip" data-element="${el}" onclick="selectElementFilter('${el}')">${el} (${count})</button>`;
+      });
+
+      renderCharacters();
+    }
+
+    function toggleMenu(id) {
+      const target = document.getElementById(id);
+      const isOpen = target.classList.contains("open");
+      document.querySelectorAll(".dropdown-menu").forEach(m => m.classList.remove("open"));
+      if (!isOpen) target.classList.add("open");
+    }
+
+    window.addEventListener("click", (e) => {
+      if (!e.target.closest(".dropdown-wrap")) {
+        document.querySelectorAll(".dropdown-menu").forEach(m => m.classList.remove("open"));
+      }
+    });
+
+    function selectPathFilter(pathName) {
+      activePath = pathName;
+      document.querySelectorAll(".dropdown-menu").forEach(m => m.classList.remove("open"));
+      document.querySelectorAll("#pathChips .filter-chip").forEach(chip => {
+        chip.classList.toggle("active", chip.dataset.path === pathName);
+      });
+      renderCharacters();
+      document.getElementById("directory").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function selectElementFilter(elName) {
+      activeElement = elName;
+      document.querySelectorAll(".dropdown-menu").forEach(m => m.classList.remove("open"));
+      document.querySelectorAll("#elementChips .filter-chip").forEach(chip => {
+        chip.classList.toggle("active", chip.dataset.element === elName);
+      });
+      renderCharacters();
+      document.getElementById("directory").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function selectRarityFilter(rarityVal) {
+      activeRarity = rarityVal;
+      document.querySelectorAll("#rarityChips .filter-chip").forEach(chip => {
+        chip.classList.toggle("active", chip.dataset.rarity === rarityVal);
+      });
+      renderCharacters();
+    }
+
+    function resetFilters() {
+      activePath = "ALL";
+      activeElement = "ALL";
+      activeRarity = "ALL";
+      document.getElementById("searchInput").value = "";
+      document.querySelectorAll("#pathChips .filter-chip").forEach(c => c.classList.toggle("active", c.dataset.path === "ALL"));
+      document.querySelectorAll("#elementChips .filter-chip").forEach(c => c.classList.toggle("active", c.dataset.element === "ALL"));
+      document.querySelectorAll("#rarityChips .filter-chip").forEach(c => c.classList.toggle("active", c.dataset.rarity === "ALL"));
+      renderCharacters();
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderCharacters);
+
+    function renderCharacters() {
+      const keyword = document.getElementById("searchInput").value.toLowerCase().trim();
+      const grid = document.getElementById("charGrid");
+      const counter = document.getElementById("resultCounter");
+
+      const filtered = CHARACTER_LIST.filter(c => {
+        const matchPath = activePath === "ALL" || c.path === activePath;
+        const matchEl = activeElement === "ALL" || c.element === activeElement;
+        const matchRarity = activeRarity === "ALL" || String(c.rarity) === activeRarity;
+        const matchName =
+          c.name.toLowerCase().includes(keyword) ||
+          c.role.toLowerCase().includes(keyword) ||
+          (c.collab && c.collab.toLowerCase().includes(keyword));
+        return matchPath && matchEl && matchRarity && matchName;
+      });
+
+      counter.textContent = `Menampilkan ${filtered.length} dari ${CHARACTER_LIST.length} entri karakter (Path: ${activePath === 'ALL' ? 'Semua' : activePath} | Elemen: ${activeElement === 'ALL' ? 'Semua' : activeElement} | Rarity: ${activeRarity === 'ALL' ? 'Semua' : '★ ' + activeRarity})`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="grid-column: 1/-1; padding: 2rem; text-align:center; background:var(--ivory-card); border-radius:14px; border:1px solid var(--gold);">Tidak ada karakter yang cocok dengan filter tersebut. Klik "Reset Filter" atau ubah kata kunci pencarian.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(c => `
+        <div class="char-card" onclick="openCharacterModal('${c.name.replace(/'/g, "\\'")}')">
+          <div>
+            <div class="char-top">
+              <div class="char-avatar">${c.name.slice(0, 2).toUpperCase()}</div>
+              <span class="rarity-badge ${c.rarity === 5 ? 'rarity-5' : 'rarity-4'}">★ ${c.rarity} Bintang</span>
+            </div>
+            ${c.collab ? `<span class="collab-tag">✦ ${c.collab}</span>` : ""}
+            <div class="char-name">${c.name}</div>
+            <div class="char-meta">
+              <span class="meta-pill">🧭 ${c.path}</span>
+              <span class="meta-pill">⚡ ${c.element}</span>
+            </div>
+            <div class="char-role-line">${c.role}</div>
+          </div>
+          <div class="char-cta">Lihat Relic, Light Cone & Rotasi →</div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("openWebInfoBtn").addEventListener("click", () => {
+      document.getElementById("webInfoModal").classList.add("open");
+    });
+
+    function openCharacterModal(charName) {
+      const c = CHARACTER_LIST.find(item => item.name === charName);
+      if (!c) return;
+
+      const modal = document.getElementById("charModal");
+      const content = document.getElementById("charModalContent");
+
+      content.innerHTML = `
+        <button class="modal-close" onclick="closeModal('charModal')">✕</button>
+        <div class="modal-header-block">
+          <span class="slide-badge" style="background:var(--charcoal); color:var(--gold); border-color:var(--gold);">
+            ★ ${c.rarity} Bintang • ${c.path} • ${c.element} ${c.collab ? '• ' + c.collab : ''}
+          </span>
+          <h2>${c.name}</h2>
+          <p style="color:var(--text-muted); font-weight:600;">Peran Utama: ${c.role}</p>
+        </div>
+
+        <div class="build-section">
+          <h4>1. Rekomendasi Relic & Planar Ornament</h4>
+          <ul>
+            <li><strong>Cavern Relic:</strong> ${c.relic}</li>
+            <li><strong>Planar Ornament:</strong> ${c.planar}</li>
+          </ul>
+        </div>
+
+        <div class="build-section">
+          <h4>2. Rekomendasi Light Cone</h4>
+          <p>${c.lightcone}</p>
+        </div>
+
+        <div class="build-section">
+          <h4>3. Rekomendasi Teammate (Sinergi Tim)</h4>
+          <p>${c.teammates.join(" • ")}</p>
+        </div>
+
+        <div class="build-section">
+          <h4>4. Rotasi Giliran Optimal</h4>
+          <p>${c.rotation}</p>
+        </div>
+
+        <div class="build-section">
+          <h4>5. Cara Bermain & Mekanisme Khusus</h4>
+          <p>${c.playstyle}</p>
+        </div>
+      `;
+
+      modal.classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeModal("webInfoModal");
+        closeModal("charModal");
+      }
+    });
+
+    function goToSlide(index) {
+      currentSlide = index;
+      document.querySelectorAll(".carousel-slide").forEach((s, i) => {
+        s.classList.toggle("active", i === index);
+      });
+      document.querySelectorAll(".dot-btn").forEach((d, i) => {
+        d.classList.toggle("active", i === index);
+      });
+      document.querySelectorAll(".nav-group .nav-btn").forEach((b, i) => {
+        b.classList.toggle("active", i === index);
+      });
+    }
+
+    setInterval(() => {
+      goToSlide((currentSlide + 1) % 3);
+    }, 6500);
+
+    initUI();
+  </script>
+</body>
+</html>
